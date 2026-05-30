@@ -1,0 +1,2151 @@
+{
+  "userEvents": [
+    {
+      "userId": "admin-account",
+      "eventId": 1,
+      "role": "admin"
+    },
+    {
+      "userId": "planner-ana",
+      "eventId": 1,
+      "role": "planner"
+    },
+    {
+      "userId": "planner-bianca",
+      "eventId": 2,
+      "role": "planner"
+    },
+    {
+      "userId": "planner-calin",
+      "eventId": 3,
+      "role": "planner"
+    },
+    {
+      "userId": "planner-diana",
+      "eventId": 4,
+      "role": "planner"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "venueId": 1,
+      "menuId": "traditional-simple",
+      "name": "Ana & Vlad Wedding",
+      "type": "Wedding",
+      "date": "2026-06-20",
+      "eventDate": "2026-06-20",
+      "venue": "Rosewood Gardens",
+      "guestCount": 28,
+      "estimatedGuests": 120,
+      "totalBudget": 62000,
+      "notes": "Outdoor ceremony followed by dinner in the glass pavilion. Rich demo data includes guests, vendors, budget items and planning tasks.",
+      "status": "confirmed",
+      "createdBy": "ana.planner@example.com",
+      "createdAt": "2026-05-01T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z",
+      "actualGuestCount": 28
+    },
+    {
+      "id": 2,
+      "venueId": 2,
+      "menuId": "traditional-premium",
+      "name": "Bianca & Matei Wedding",
+      "type": "Wedding",
+      "date": "2026-08-08",
+      "eventDate": "2026-08-08",
+      "venue": "The Grand Ballroom",
+      "guestCount": 8,
+      "estimatedGuests": 180,
+      "totalBudget": 68000,
+      "notes": "Formal evening wedding with seated dinner and live band.",
+      "status": "confirmed",
+      "createdBy": "bianca.planner@example.com",
+      "createdAt": "2026-05-02T10:20:00.000Z",
+      "updatedAt": "2026-05-06T11:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "venueId": 3,
+      "menuId": "vegan-simple",
+      "name": "Mara & Andrei Wedding",
+      "type": "Wedding",
+      "date": "2026-09-12",
+      "eventDate": "2026-09-12",
+      "venue": "Lakeside Pavilion",
+      "guestCount": 0,
+      "estimatedGuests": 75,
+      "totalBudget": 28000,
+      "notes": "Small lakeside event. Venue and date selected, details pending.",
+      "status": "pending",
+      "createdBy": "calin.planner@example.com",
+      "createdAt": "2026-05-03T08:45:00.000Z",
+      "updatedAt": "2026-05-03T08:45:00.000Z"
+    },
+    {
+      "id": 4,
+      "venueId": 4,
+      "menuId": null,
+      "name": "Diana & Radu Wedding",
+      "type": "Wedding",
+      "date": "2026-10-04",
+      "eventDate": "2026-10-04",
+      "venue": "Vineyard Estate",
+      "guestCount": 0,
+      "estimatedGuests": 95,
+      "totalBudget": 35000,
+      "notes": "Countryside wedding. Menu and suppliers not selected yet.",
+      "status": "pending",
+      "createdBy": "diana.planner@example.com",
+      "createdAt": "2026-05-04T16:10:00.000Z",
+      "updatedAt": "2026-05-04T16:10:00.000Z"
+    },
+    {
+      "id": 5,
+      "venueId": null,
+      "menuId": null,
+      "name": "Ioana & Paul Wedding",
+      "type": "Wedding",
+      "date": "2026-11-21",
+      "eventDate": "2026-11-21",
+      "venue": "To be decided",
+      "guestCount": 0,
+      "estimatedGuests": 140,
+      "totalBudget": 50000,
+      "notes": "Newly created planning file. Couple is still comparing event halls.",
+      "status": "pending",
+      "createdBy": "ioana@example.com",
+      "createdAt": "2026-05-05T12:30:00.000Z",
+      "updatedAt": "2026-05-05T12:30:00.000Z"
+    }
+  ],
+  "venues": [
+    {
+      "id": 1,
+      "name": "Rosewood Gardens",
+      "type": "Garden",
+      "address": "123 Blossom Lane, Countryside Estate",
+      "phone": "+1 (555) 123-4567",
+      "website": "www.rosewoodgardens.com",
+      "minCapacity": 50,
+      "maxCapacity": 200,
+      "price": 12000,
+      "estimatedPrice": 12000,
+      "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80",
+      "amenities": [
+        "Parking",
+        "Catering Kitchen",
+        "Bridal Suite",
+        "Garden"
+      ],
+      "createdAt": "2026-05-01T09:00:00.000Z",
+      "updatedAt": "2026-05-01T09:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "The Grand Ballroom",
+      "type": "Indoor",
+      "address": "88 Royal Avenue",
+      "phone": "+1 (555) 222-4567",
+      "website": "www.grandballroom.com",
+      "minCapacity": 100,
+      "maxCapacity": 500,
+      "price": 22000,
+      "estimatedPrice": 22000,
+      "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80",
+      "amenities": [
+        "Valet",
+        "Catering",
+        "Stage",
+        "Sound System"
+      ],
+      "createdAt": "2026-05-01T09:05:00.000Z",
+      "updatedAt": "2026-05-01T09:05:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Lakeside Pavilion",
+      "type": "Waterfront",
+      "address": "42 Lake View Road",
+      "phone": "+1 (555) 333-4567",
+      "website": "www.lakesidepavilion.com",
+      "minCapacity": 30,
+      "maxCapacity": 150,
+      "price": 9800,
+      "estimatedPrice": 9800,
+      "image": "https://images.unsplash.com/photo-1478146059778-26028b07395a?w=800&q=80",
+      "amenities": [
+        "Dock Ceremony",
+        "Outdoor Bar",
+        "Photo Deck",
+        "Parking"
+      ],
+      "createdAt": "2026-05-01T09:10:00.000Z",
+      "updatedAt": "2026-05-01T09:10:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Vineyard Estate",
+      "type": "Countryside",
+      "address": "17 Vineyard Hill",
+      "phone": "+1 (555) 444-4567",
+      "website": "www.vineyardestate.com",
+      "minCapacity": 80,
+      "maxCapacity": 300,
+      "price": 16000,
+      "estimatedPrice": 16000,
+      "image": "https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800&q=80",
+      "amenities": [
+        "Wine Cellar",
+        "Terrace",
+        "Guest House",
+        "Fire Pit"
+      ],
+      "createdAt": "2026-05-01T09:15:00.000Z",
+      "updatedAt": "2026-05-01T09:15:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "Crystal Hall",
+      "type": "Modern Hall",
+      "address": "9 Central Plaza",
+      "phone": "+1 (555) 555-4567",
+      "website": "www.crystalhall.com",
+      "minCapacity": 120,
+      "maxCapacity": 350,
+      "price": 18500,
+      "estimatedPrice": 18500,
+      "image": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80",
+      "amenities": [
+        "LED Wall",
+        "Dance Floor",
+        "Premium Lighting",
+        "Private Parking"
+      ],
+      "createdAt": "2026-05-01T09:20:00.000Z",
+      "updatedAt": "2026-05-01T09:20:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "Casa cu Tei",
+      "type": "Boutique Hall",
+      "address": "14 Tei Street, Bucharest",
+      "phone": "+40 721 000 111",
+      "website": "www.casacutei.ro",
+      "minCapacity": 40,
+      "maxCapacity": 120,
+      "price": 7500,
+      "estimatedPrice": 7500,
+      "image": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800&q=80",
+      "amenities": [
+        "Courtyard",
+        "Boutique Rooms",
+        "Traditional Menu",
+        "Photo Corner"
+      ],
+      "createdAt": "2026-05-01T09:25:00.000Z",
+      "updatedAt": "2026-05-01T09:25:00.000Z"
+    }
+  ],
+  "guests": [
+    {
+      "id": 101,
+      "eventId": 1,
+      "tableId": 1,
+      "menuId": "traditional-premium",
+      "firstName": "Elena",
+      "lastName": "Popescu",
+      "age": 52,
+      "email": "elena.popescu@example.com",
+      "phone": "+40 721 010 001",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Bride aunt",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 102,
+      "eventId": 1,
+      "tableId": 1,
+      "menuId": "traditional-premium",
+      "firstName": "Mihai",
+      "lastName": "Popescu",
+      "age": 55,
+      "email": "mihai.popescu@example.com",
+      "phone": "+40 721 010 002",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Bride uncle",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 103,
+      "eventId": 1,
+      "tableId": 2,
+      "menuId": "vegetarian-premium",
+      "firstName": "Ioana",
+      "lastName": "Ionescu",
+      "age": 49,
+      "email": "ioana.ionescu@example.com",
+      "phone": "+40 721 010 003",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "vegetarian",
+      "notes": "Needs vegetarian menu",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 104,
+      "eventId": 1,
+      "tableId": 2,
+      "menuId": "vegetarian-premium",
+      "firstName": "Ioana Ionescu's",
+      "lastName": "+1",
+      "age": "",
+      "email": "",
+      "phone": "",
+      "gender": "",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "vegetarian",
+      "notes": "Linked plus one",
+      "plusOne": false,
+      "plusOneForGuestId": 103,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 105,
+      "eventId": 1,
+      "tableId": 3,
+      "menuId": "traditional-premium",
+      "firstName": "Radu",
+      "lastName": "Marin",
+      "age": 34,
+      "email": "radu.marin@example.com",
+      "phone": "+40 721 010 004",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "College friend",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 106,
+      "eventId": 1,
+      "tableId": 3,
+      "menuId": "traditional-premium",
+      "firstName": "Radu Marin's",
+      "lastName": "+1",
+      "age": "",
+      "email": "",
+      "phone": "",
+      "gender": "",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Linked plus one",
+      "plusOne": false,
+      "plusOneForGuestId": 105,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 107,
+      "eventId": 1,
+      "tableId": 3,
+      "menuId": "vegan-premium",
+      "firstName": "Andreea",
+      "lastName": "Stan",
+      "age": 29,
+      "email": "andreea.stan@example.com",
+      "phone": "+40 721 010 005",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "vegan",
+      "notes": "Vegan menu",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 108,
+      "eventId": 1,
+      "tableId": 3,
+      "menuId": "traditional-premium",
+      "firstName": "Cristian",
+      "lastName": "Dobre",
+      "age": 31,
+      "email": "cristian.dobre@example.com",
+      "phone": "+40 721 010 006",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Groom friend",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 109,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Mara",
+      "lastName": "Luca",
+      "age": 27,
+      "email": "mara.luca@example.com",
+      "phone": "+40 721 010 007",
+      "gender": "female",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "friends",
+      "dietaryRequirements": "gluten-free",
+      "notes": "Travel not confirmed",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 110,
+      "eventId": 1,
+      "tableId": 4,
+      "menuId": "traditional-simple",
+      "firstName": "Vlad",
+      "lastName": "Georgescu",
+      "age": 32,
+      "email": "vlad.georgescu@example.com",
+      "phone": "+40 721 010 008",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "colleagues",
+      "dietaryRequirements": "none",
+      "notes": "Work colleague",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 111,
+      "eventId": 1,
+      "tableId": 4,
+      "menuId": "traditional-simple",
+      "firstName": "Bianca",
+      "lastName": "Dumitrescu",
+      "age": 30,
+      "email": "bianca.dumitrescu@example.com",
+      "phone": "+40 721 010 009",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "colleagues",
+      "dietaryRequirements": "none",
+      "notes": "Work colleague",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 112,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Alex",
+      "lastName": "Munteanu",
+      "age": 33,
+      "email": "alex.munteanu@example.com",
+      "phone": "+40 721 010 010",
+      "gender": "male",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "colleagues",
+      "dietaryRequirements": "halal",
+      "notes": "Halal preference",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 113,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Teodora",
+      "lastName": "Neagu",
+      "age": 26,
+      "email": "teodora.neagu@example.com",
+      "phone": "+40 721 010 011",
+      "gender": "female",
+      "rsvpStatus": "declined",
+      "status": "declined",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Cannot attend",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 114,
+      "eventId": 1,
+      "tableId": 2,
+      "menuId": "traditional-premium",
+      "firstName": "Victor",
+      "lastName": "Rusu",
+      "age": 36,
+      "email": "victor.rusu@example.com",
+      "phone": "+40 721 010 012",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Groom cousin",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 115,
+      "eventId": 1,
+      "tableId": 2,
+      "menuId": "traditional-premium",
+      "firstName": "Victor Rusu's",
+      "lastName": "+1",
+      "age": "",
+      "email": "",
+      "phone": "",
+      "gender": "",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Linked plus one",
+      "plusOne": false,
+      "plusOneForGuestId": 114,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 116,
+      "eventId": 1,
+      "tableId": 5,
+      "menuId": "vegan-simple",
+      "firstName": "Sofia",
+      "lastName": "Enache",
+      "age": 24,
+      "email": "sofia.enache@example.com",
+      "phone": "+40 721 010 013",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "vegan",
+      "notes": "Vegan simple menu",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 117,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Paul",
+      "lastName": "Matei",
+      "age": 41,
+      "email": "paul.matei@example.com",
+      "phone": "+40 721 010 014",
+      "gender": "male",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Waiting for RSVP",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 118,
+      "eventId": 1,
+      "tableId": 5,
+      "menuId": "vegetarian-simple",
+      "firstName": "Diana",
+      "lastName": "Ilie",
+      "age": 38,
+      "email": "diana.ilie@example.com",
+      "phone": "+40 721 010 015",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "kosher",
+      "notes": "Kosher note",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 119,
+      "eventId": 1,
+      "tableId": 5,
+      "menuId": "traditional-simple",
+      "firstName": "Tudor",
+      "lastName": "Sandu",
+      "age": 28,
+      "email": "tudor.sandu@example.com",
+      "phone": "+40 721 010 016",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Friend",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 120,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "fasting-simple",
+      "firstName": "Irina",
+      "lastName": "Vasilescu",
+      "age": 29,
+      "email": "irina.vasilescu@example.com",
+      "phone": "+40 721 010 017",
+      "gender": "female",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "friends",
+      "dietaryRequirements": "other",
+      "notes": "Fasting menu request",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 121,
+      "eventId": 1,
+      "tableId": 1,
+      "menuId": "traditional-premium",
+      "firstName": "George",
+      "lastName": "Preda",
+      "age": 45,
+      "email": "george.preda@example.com",
+      "phone": "+40 721 010 018",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Family table",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 122,
+      "eventId": 1,
+      "tableId": 1,
+      "menuId": "vegetarian-premium",
+      "firstName": "Laura",
+      "lastName": "Preda",
+      "age": 42,
+      "email": "laura.preda@example.com",
+      "phone": "+40 721 010 019",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "vegetarian",
+      "notes": "Vegetarian premium",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 123,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Calin",
+      "lastName": "Toma",
+      "age": 35,
+      "email": "calin.toma@example.com",
+      "phone": "+40 721 010 020",
+      "gender": "male",
+      "rsvpStatus": "declined",
+      "status": "declined",
+      "group": "colleagues",
+      "dietaryRequirements": "none",
+      "notes": "Business trip",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 124,
+      "eventId": 1,
+      "tableId": 4,
+      "menuId": "traditional-premium",
+      "firstName": "Raluca",
+      "lastName": "Nistor",
+      "age": 31,
+      "email": "raluca.nistor@example.com",
+      "phone": "+40 721 010 021",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Friend",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 125,
+      "eventId": 1,
+      "tableId": 4,
+      "menuId": "traditional-premium",
+      "firstName": "Raluca Nistor's",
+      "lastName": "+1",
+      "age": "",
+      "email": "",
+      "phone": "",
+      "gender": "",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "Linked plus one",
+      "plusOne": false,
+      "plusOneForGuestId": 124,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 126,
+      "eventId": 1,
+      "tableId": 4,
+      "menuId": "vegetarian-simple",
+      "firstName": "Ana-Maria",
+      "lastName": "Serban",
+      "age": 28,
+      "email": "ana.serban@example.com",
+      "phone": "+40 721 010 022",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "gluten-free",
+      "notes": "Gluten-free note",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 127,
+      "eventId": 1,
+      "tableId": null,
+      "menuId": "traditional-simple",
+      "firstName": "Stefan",
+      "lastName": "Barbu",
+      "age": 37,
+      "email": "stefan.barbu@example.com",
+      "phone": "+40 721 010 023",
+      "gender": "male",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Needs reminder",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 128,
+      "eventId": 1,
+      "tableId": 5,
+      "menuId": "vegan-simple",
+      "firstName": "Clara",
+      "lastName": "Pavel",
+      "age": 25,
+      "email": "clara.pavel@example.com",
+      "phone": "+40 721 010 024",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "vegan",
+      "notes": "Vegan simple menu",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-05-01T10:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "eventId": 2,
+      "tableId": 5,
+      "menuId": "traditional-premium",
+      "firstName": "Maria",
+      "lastName": "Ionescu",
+      "age": 31,
+      "email": "maria@example.com",
+      "phone": "+40 721 100 001",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:00:00.000Z",
+      "updatedAt": "2026-05-03T10:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "eventId": 2,
+      "tableId": 5,
+      "menuId": "vegetarian-premium",
+      "firstName": "Dan",
+      "lastName": "Marin",
+      "age": 34,
+      "email": "dan@example.com",
+      "phone": "+40 721 100 002",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "friends",
+      "dietaryRequirements": "vegetarian",
+      "notes": "Friend of groom",
+      "plusOne": true,
+      "createdAt": "2026-05-02T10:05:00.000Z",
+      "updatedAt": "2026-05-03T10:05:00.000Z"
+    },
+    {
+      "id": 11,
+      "eventId": 2,
+      "tableId": 6,
+      "menuId": "traditional-premium",
+      "firstName": "Elena",
+      "lastName": "Pop",
+      "age": 29,
+      "email": "elena@example.com",
+      "phone": "+40 721 100 003",
+      "gender": "female",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "friends",
+      "dietaryRequirements": "gluten-free",
+      "notes": "Awaiting travel confirmation",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:10:00.000Z",
+      "updatedAt": "2026-05-03T10:10:00.000Z"
+    },
+    {
+      "id": 12,
+      "eventId": 2,
+      "tableId": 6,
+      "menuId": "traditional-premium",
+      "firstName": "Rares",
+      "lastName": "Stan",
+      "age": 36,
+      "email": "rares@example.com",
+      "phone": "+40 721 100 004",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "colleagues",
+      "dietaryRequirements": "none",
+      "notes": "",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:15:00.000Z",
+      "updatedAt": "2026-05-03T10:15:00.000Z"
+    },
+    {
+      "id": 13,
+      "eventId": 2,
+      "tableId": 7,
+      "menuId": "traditional-premium",
+      "firstName": "Irina",
+      "lastName": "Georgescu",
+      "age": 27,
+      "email": "irina@example.com",
+      "phone": "+40 721 100 005",
+      "gender": "female",
+      "rsvpStatus": "declined",
+      "status": "declined",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "Out of country",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:20:00.000Z",
+      "updatedAt": "2026-05-03T10:20:00.000Z"
+    },
+    {
+      "id": 14,
+      "eventId": 2,
+      "tableId": 7,
+      "menuId": "traditional-premium",
+      "firstName": "Alex",
+      "lastName": "Dumitru",
+      "age": 33,
+      "email": "alex@example.com",
+      "phone": "+40 721 100 006",
+      "gender": "male",
+      "rsvpStatus": "pending",
+      "status": "pending",
+      "group": "friends",
+      "dietaryRequirements": "none",
+      "notes": "",
+      "plusOne": true,
+      "createdAt": "2026-05-02T10:25:00.000Z",
+      "updatedAt": "2026-05-03T10:25:00.000Z"
+    },
+    {
+      "id": 15,
+      "eventId": 2,
+      "tableId": 8,
+      "menuId": "fasting-simple",
+      "firstName": "Teodora",
+      "lastName": "Luca",
+      "age": 25,
+      "email": "teodora@example.com",
+      "phone": "+40 721 100 007",
+      "gender": "female",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "colleagues",
+      "dietaryRequirements": "kosher",
+      "notes": "",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-03T10:30:00.000Z"
+    },
+    {
+      "id": 16,
+      "eventId": 2,
+      "tableId": 8,
+      "menuId": "traditional-premium",
+      "firstName": "Victor",
+      "lastName": "Neagu",
+      "age": 38,
+      "email": "victor@example.com",
+      "phone": "+40 721 100 008",
+      "gender": "male",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "group": "family",
+      "dietaryRequirements": "none",
+      "notes": "",
+      "plusOne": false,
+      "createdAt": "2026-05-02T10:35:00.000Z",
+      "updatedAt": "2026-05-03T10:35:00.000Z"
+    }
+  ],
+  "menus": [
+    {
+      "id": "traditional-simple",
+      "name": "Traditional Simple Menu",
+      "type": "traditional",
+      "tier": "simple",
+      "price": 70,
+      "pricePerPerson": 70,
+      "description": "Classic wedding dishes with familiar flavors and a light dessert table.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Mini cream cheese canapes",
+            "Chicken roulade",
+            "Beef salad",
+            "Cherry tomatoes with mozzarella",
+            "Homemade meatballs"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Clear chicken soup with noodles"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Grilled chicken breast",
+            "Roasted potatoes with rosemary",
+            "Cabbage salad"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Wedding cake",
+            "Mini eclairs"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Traditional sarmale with polenta and sour cream"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traditional-premium",
+      "name": "Traditional Premium Menu",
+      "type": "traditional",
+      "tier": "premium",
+      "price": 110,
+      "pricePerPerson": 110,
+      "description": "A richer traditional package with upgraded mains, late-night snacks and premium desserts.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Chicken terrine with pistachio",
+            "Smoked salmon with horseradish cream",
+            "Prosciutto with melon",
+            "Fine cheese selection",
+            "Savory mushroom tart"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Beef sour soup with chili pepper and sour cream"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Beef tenderloin with green peppercorn sauce",
+            "Duck leg confit",
+            "Baby vegetables in butter",
+            "Potato gratin"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Wedding cake",
+            "Premium candy bar",
+            "Macarons"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Vine leaf sarmale",
+            "Warm platter with artisan sausages and pickles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegan-simple",
+      "name": "Vegan Simple Menu",
+      "type": "vegan",
+      "tier": "simple",
+      "price": 68,
+      "pricePerPerson": 68,
+      "description": "Plant-based seasonal dishes with bright salads, grains and fruit desserts.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Hummus with flatbread",
+            "Eggplant spread",
+            "Tomato bruschetta",
+            "Zucchini rolls",
+            "Marinated olives"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Vegetable cream soup with croutons"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Chickpea stew with basmati rice",
+            "Grilled vegetables",
+            "Green salad"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Dairy-free fruit tart",
+            "Fresh fruit"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Fasting-style sarmale with polenta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegan-premium",
+      "name": "Vegan Premium Menu",
+      "type": "vegan",
+      "tier": "premium",
+      "price": 98,
+      "pricePerPerson": 98,
+      "description": "Elevated vegan plates with refined starters, rich mains and artisan sweets.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Vegan mezze",
+            "Avocado tartare",
+            "Stuffed mushrooms",
+            "Raw vegetable rolls",
+            "Cashew herb cream"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Mushroom cream soup with truffle oil"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Quinoa-stuffed eggplant",
+            "Celery root puree",
+            "Grilled asparagus"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Raw vegan chocolate cake",
+            "Vegan pralines"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Premium fasting-style sarmale with wild mushrooms",
+            "Warm roasted vegetable platter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegetarian-simple",
+      "name": "Vegetarian Simple Menu",
+      "type": "vegetarian",
+      "tier": "simple",
+      "price": 66,
+      "pricePerPerson": 66,
+      "description": "Comfortable vegetarian choices with dairy and egg options.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Caprese with basil",
+            "Spinach tart",
+            "Mushroom bruschetta",
+            "Cheese roulade",
+            "Raw vegetable salad"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Tomato cream soup with basil"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Mushroom risotto",
+            "Vegetable gratin",
+            "Mixed salad"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Cheesecake",
+            "Wedding cake"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Baked pasta with mozzarella and tomato sauce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegetarian-premium",
+      "name": "Vegetarian Premium Menu",
+      "type": "vegetarian",
+      "tier": "premium",
+      "price": 96,
+      "pricePerPerson": 96,
+      "description": "A polished vegetarian package with richer starters, pasta and plated dessert.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Burrata with confit tomatoes",
+            "Goat cheese tart",
+            "Portobello mushrooms",
+            "Aged cheese selection",
+            "Mini leek quiche"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Truffle and mushroom cream soup"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Fresh pasta with porcini mushrooms",
+            "Parmesan risotto",
+            "Asparagus with butter"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Pistachio mousse",
+            "Wedding cake",
+            "Mini fruit tarts"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Vegetarian lasagna",
+            "Warm platter with breaded cheese and vegetables"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fasting-simple",
+      "name": "Fasting Simple Menu",
+      "type": "fasting",
+      "tier": "simple",
+      "price": 62,
+      "pricePerPerson": 62,
+      "description": "Simple fasting-friendly dishes without meat, dairy or eggs.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "White bean spread",
+            "Vegetable relish",
+            "Eggplant spread",
+            "Marinated mushrooms",
+            "Fresh vegetables"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Vegetable sour soup"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Fasting-style stuffed peppers",
+            "Boiled potatoes",
+            "Pickle salad"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Fasting-style apple pie",
+            "Seasonal fruit"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Fasting-style sarmale with polenta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fasting-premium",
+      "name": "Fasting Premium Menu",
+      "type": "fasting",
+      "tier": "premium",
+      "price": 90,
+      "pricePerPerson": 90,
+      "description": "A more festive fasting package with generous starters and refined plant-based mains.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "Fasting-style antipasti",
+            "Beet hummus",
+            "Vegetable tartare",
+            "Garlic mushrooms",
+            "Roasted pepper rolls"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "Red lentil cream soup"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "Sarmale with wild mushrooms",
+            "Mashed potatoes with olive oil",
+            "Red cabbage salad"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "Vegan pralines",
+            "Fasting-style chocolate cake"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "Wild mushroom stew",
+            "Baked polenta"
+          ]
+        }
+      ]
+    }
+  ],
+  "weddingTables": [
+    {
+      "id": 1,
+      "eventId": 1,
+      "tableNumber": 1,
+      "capacity": 6,
+      "notes": "Close family"
+    },
+    {
+      "id": 2,
+      "eventId": 1,
+      "tableNumber": 2,
+      "capacity": 6,
+      "notes": "Family with plus ones"
+    },
+    {
+      "id": 3,
+      "eventId": 1,
+      "tableNumber": 3,
+      "capacity": 8,
+      "notes": "Friends"
+    },
+    {
+      "id": 4,
+      "eventId": 1,
+      "tableNumber": 4,
+      "capacity": 6,
+      "notes": "Colleagues and friends"
+    },
+    {
+      "id": 5,
+      "eventId": 1,
+      "tableNumber": 5,
+      "capacity": 6,
+      "notes": "Special menus"
+    },
+    {
+      "id": 5,
+      "eventId": 2,
+      "tableNumber": 1,
+      "capacity": 10,
+      "notes": "Family"
+    },
+    {
+      "id": 6,
+      "eventId": 2,
+      "tableNumber": 2,
+      "capacity": 10,
+      "notes": "Friends"
+    },
+    {
+      "id": 7,
+      "eventId": 2,
+      "tableNumber": 3,
+      "capacity": 10,
+      "notes": "Work friends"
+    },
+    {
+      "id": 8,
+      "eventId": 2,
+      "tableNumber": 4,
+      "capacity": 10,
+      "notes": "Extended family"
+    }
+  ],
+  "checklistTasks": [
+    {
+      "id": 101,
+      "eventId": 1,
+      "title": "Confirm final guest list",
+      "dueDate": "2026-05-12",
+      "status": "pending",
+      "priority": "high",
+      "category": "Guests",
+      "notes": "Call pending family guests and update RSVPs."
+    },
+    {
+      "id": 102,
+      "eventId": 1,
+      "title": "Send menu choices to venue",
+      "dueDate": "2026-05-15",
+      "status": "pending",
+      "priority": "high",
+      "category": "Catering",
+      "notes": "Include vegan, vegetarian, fasting and gluten-free counts."
+    },
+    {
+      "id": 103,
+      "eventId": 1,
+      "title": "Pay second advance for photo and video",
+      "dueDate": "2026-05-18",
+      "status": "pending",
+      "priority": "high",
+      "category": "Vendors",
+      "notes": "Golden Frame Studio and Velvet Films."
+    },
+    {
+      "id": 104,
+      "eventId": 1,
+      "title": "Approve floral moodboard",
+      "dueDate": "2026-05-20",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Decor",
+      "notes": "Final palette: sage, ivory, champagne."
+    },
+    {
+      "id": 105,
+      "eventId": 1,
+      "title": "Cake tasting and final design",
+      "dueDate": "2026-05-23",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Cake",
+      "notes": "Choose between vanilla berry and pistachio."
+    },
+    {
+      "id": 106,
+      "eventId": 1,
+      "title": "Finish seating chart with godparents",
+      "dueDate": "2026-05-28",
+      "status": "pending",
+      "priority": "high",
+      "category": "Seating",
+      "notes": "Head table in the middle, godparents split left and right."
+    },
+    {
+      "id": 107,
+      "eventId": 1,
+      "title": "Print invitations and envelopes",
+      "dueDate": "2026-05-30",
+      "status": "completed",
+      "priority": "medium",
+      "category": "Stationery",
+      "notes": "Printed invitations are ready."
+    },
+    {
+      "id": 108,
+      "eventId": 1,
+      "title": "Prepare vendor payment envelopes",
+      "dueDate": "2026-06-05",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Budget",
+      "notes": "Separate advance, remaining balance and tips."
+    },
+    {
+      "id": 109,
+      "eventId": 1,
+      "title": "Confirm DJ playlist and no-play list",
+      "dueDate": "2026-06-08",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Music",
+      "notes": "Add first dance, parent dances and party section."
+    },
+    {
+      "id": 110,
+      "eventId": 1,
+      "title": "Create wedding day timeline",
+      "dueDate": "2026-06-10",
+      "status": "pending",
+      "priority": "high",
+      "category": "Timeline",
+      "notes": "Share with vendors and bridal party."
+    },
+    {
+      "id": 111,
+      "eventId": 1,
+      "title": "Order wedding favors",
+      "dueDate": "2026-06-12",
+      "status": "pending",
+      "priority": "low",
+      "category": "Details",
+      "notes": "Small honey jars with name tags."
+    },
+    {
+      "id": 112,
+      "eventId": 1,
+      "title": "Pack emergency kit",
+      "dueDate": "2026-06-18",
+      "status": "pending",
+      "priority": "low",
+      "category": "Wedding Day",
+      "notes": "Sewing kit, medicine, wipes, snacks."
+    },
+    {
+      "id": 3,
+      "eventId": 2,
+      "title": "Book live band",
+      "dueDate": "2026-06-10",
+      "status": "pending",
+      "priority": "high",
+      "category": "Music",
+      "notes": "Compare two quotes."
+    },
+    {
+      "id": 4,
+      "eventId": 3,
+      "title": "Choose ceremony layout",
+      "dueDate": "2026-06-18",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Venue",
+      "notes": ""
+    }
+  ],
+  "expenses": [
+    {
+      "id": 101,
+      "eventId": 1,
+      "supplierId": 1,
+      "paymentStatus": "advance",
+      "description": "Venue rental",
+      "amount": 12000,
+      "paidAmount": 6000,
+      "remainingAmount": 6000,
+      "expenseDate": "2026-05-02",
+      "createdAt": "2026-05-02T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 102,
+      "eventId": 1,
+      "supplierId": 2,
+      "paymentStatus": "advance",
+      "description": "Photography package",
+      "amount": 2600,
+      "paidAmount": 900,
+      "remainingAmount": 1700,
+      "expenseDate": "2026-05-10",
+      "createdAt": "2026-05-03T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 103,
+      "eventId": 1,
+      "supplierId": 3,
+      "paymentStatus": "advance",
+      "description": "Videography package",
+      "amount": 3200,
+      "paidAmount": 1200,
+      "remainingAmount": 2000,
+      "expenseDate": "2026-05-10",
+      "createdAt": "2026-05-03T09:10:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 104,
+      "eventId": 1,
+      "supplierId": 4,
+      "paymentStatus": "paid",
+      "description": "Candy bar",
+      "amount": 1150,
+      "paidAmount": 1150,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-12",
+      "createdAt": "2026-05-04T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 105,
+      "eventId": 1,
+      "supplierId": 5,
+      "paymentStatus": "advance",
+      "description": "DJ and ceremony sound",
+      "amount": 1800,
+      "paidAmount": 600,
+      "remainingAmount": 1200,
+      "expenseDate": "2026-05-14",
+      "createdAt": "2026-05-04T09:15:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 106,
+      "eventId": 1,
+      "supplierId": 6,
+      "paymentStatus": "advance",
+      "description": "Flowers and ceremony arch",
+      "amount": 2400,
+      "paidAmount": 800,
+      "remainingAmount": 1600,
+      "expenseDate": "2026-05-15",
+      "createdAt": "2026-05-04T09:20:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 107,
+      "eventId": 1,
+      "supplierId": 7,
+      "paymentStatus": "advance",
+      "description": "Decor and signage",
+      "amount": 3100,
+      "paidAmount": 1000,
+      "remainingAmount": 2100,
+      "expenseDate": "2026-05-16",
+      "createdAt": "2026-05-04T09:25:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 108,
+      "eventId": 1,
+      "supplierId": 8,
+      "paymentStatus": "pending",
+      "description": "Wedding cake",
+      "amount": 850,
+      "paidAmount": 0,
+      "remainingAmount": 850,
+      "expenseDate": "2026-05-23",
+      "createdAt": "2026-05-04T09:30:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 109,
+      "eventId": 1,
+      "supplierId": 9,
+      "paymentStatus": "paid",
+      "description": "Bride makeup",
+      "amount": 650,
+      "paidAmount": 650,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-17",
+      "createdAt": "2026-05-04T09:35:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 110,
+      "eventId": 1,
+      "supplierId": 10,
+      "paymentStatus": "advance",
+      "description": "Hair styling",
+      "amount": 520,
+      "paidAmount": 200,
+      "remainingAmount": 320,
+      "expenseDate": "2026-05-17",
+      "createdAt": "2026-05-04T09:40:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 111,
+      "eventId": 1,
+      "supplierId": 11,
+      "paymentStatus": "pending",
+      "description": "Transportation",
+      "amount": 900,
+      "paidAmount": 0,
+      "remainingAmount": 900,
+      "expenseDate": "2026-05-22",
+      "createdAt": "2026-05-04T09:45:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 112,
+      "eventId": 1,
+      "supplierId": 12,
+      "paymentStatus": "advance",
+      "description": "Rentals and lights",
+      "amount": 1250,
+      "paidAmount": 500,
+      "remainingAmount": 750,
+      "expenseDate": "2026-05-24",
+      "createdAt": "2026-05-04T09:50:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 113,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "paid",
+      "description": "Wedding rings",
+      "amount": 1800,
+      "paidAmount": 1800,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-01",
+      "createdAt": "2026-05-01T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 114,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "advance",
+      "description": "Bride dress alterations",
+      "amount": 950,
+      "paidAmount": 450,
+      "remainingAmount": 500,
+      "expenseDate": "2026-05-06",
+      "createdAt": "2026-05-06T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 115,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "paid",
+      "description": "Groom suit and shoes",
+      "amount": 1200,
+      "paidAmount": 1200,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-06",
+      "createdAt": "2026-05-06T09:10:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 116,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "paid",
+      "description": "Printed invitations and envelopes",
+      "amount": 420,
+      "paidAmount": 420,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-05",
+      "createdAt": "2026-05-05T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 117,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "pending",
+      "description": "Wedding favors",
+      "amount": 650,
+      "paidAmount": 0,
+      "remainingAmount": 650,
+      "expenseDate": "2026-06-12",
+      "createdAt": "2026-05-07T09:00:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 118,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "paid",
+      "description": "Civil ceremony documents",
+      "amount": 180,
+      "paidAmount": 180,
+      "remainingAmount": 0,
+      "expenseDate": "2026-05-07",
+      "createdAt": "2026-05-07T09:10:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 119,
+      "eventId": 1,
+      "supplierId": null,
+      "paymentStatus": "pending",
+      "description": "Guest welcome drinks",
+      "amount": 900,
+      "paidAmount": 0,
+      "remainingAmount": 900,
+      "expenseDate": "2026-06-20",
+      "createdAt": "2026-05-07T09:20:00.000Z",
+      "updatedAt": "2026-05-07T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "eventId": 2,
+      "supplierId": 4,
+      "paymentStatus": "paid",
+      "description": "Ballroom reservation",
+      "amount": 11000,
+      "expenseDate": "2026-05-04",
+      "createdAt": "2026-05-04T09:00:00.000Z",
+      "updatedAt": "2026-05-04T09:00:00.000Z"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Rosewood Gardens",
+      "supplierType": "Venue",
+      "phone": "+1 (555) 123-4567",
+      "email": "events@rosewoodgardens.com",
+      "basePrice": 12000,
+      "notes": "Venue supplier linked with venueId 1."
+    },
+    {
+      "id": 2,
+      "name": "Golden Frame Studio",
+      "supplierType": "Photography",
+      "phone": "+40 731 200 001",
+      "email": "contact@goldenframe.ro",
+      "basePrice": 2600,
+      "notes": "Two photographers, getting ready to first dance."
+    },
+    {
+      "id": 3,
+      "name": "Velvet Films",
+      "supplierType": "Videography",
+      "phone": "+40 731 200 002",
+      "email": "hello@velvetfilms.ro",
+      "basePrice": 3200,
+      "notes": "Full wedding film, teaser clip, drone footage."
+    },
+    {
+      "id": 4,
+      "name": "Cloud Nine Candy Bar",
+      "supplierType": "Candy Bar",
+      "phone": "+40 731 200 003",
+      "email": "desserts@cloudnine.ro",
+      "basePrice": 1150,
+      "notes": "Pastel candy bar, macarons, mini tarts and labels."
+    },
+    {
+      "id": 5,
+      "name": "DJ Harmony",
+      "supplierType": "Music / DJ",
+      "phone": "+40 731 200 004",
+      "email": "events@djharmony.ro",
+      "basePrice": 1800,
+      "notes": "Ceremony sound, reception DJ and party lights."
+    },
+    {
+      "id": 6,
+      "name": "Bloom Atelier",
+      "supplierType": "Flowers",
+      "phone": "+40 731 200 005",
+      "email": "hello@bloomatelier.ro",
+      "basePrice": 2400,
+      "notes": "Bridal bouquet, centerpieces, ceremony arch."
+    },
+    {
+      "id": 7,
+      "name": "Ivory Decor",
+      "supplierType": "Decorations",
+      "phone": "+40 731 200 006",
+      "email": "office@ivorydecor.ro",
+      "basePrice": 3100,
+      "notes": "Welcome sign, table setup, candles, seating chart."
+    },
+    {
+      "id": 8,
+      "name": "Amour Cake House",
+      "supplierType": "Cake",
+      "phone": "+40 731 200 007",
+      "email": "orders@amourcake.ro",
+      "basePrice": 850,
+      "notes": "Three-tier cake, tasting scheduled."
+    },
+    {
+      "id": 9,
+      "name": "Glow Bridal Studio",
+      "supplierType": "Makeup",
+      "phone": "+40 731 200 008",
+      "email": "bookings@glowbridal.ro",
+      "basePrice": 650,
+      "notes": "Bride makeup trial and wedding day makeup."
+    },
+    {
+      "id": 10,
+      "name": "Maison Hair",
+      "supplierType": "Hair Styling",
+      "phone": "+40 731 200 009",
+      "email": "hello@maisonhair.ro",
+      "basePrice": 520,
+      "notes": "Bride and two bridesmaids."
+    },
+    {
+      "id": 11,
+      "name": "Classic Rides",
+      "supplierType": "Transportation",
+      "phone": "+40 731 200 010",
+      "email": "reserve@classicrides.ro",
+      "basePrice": 900,
+      "notes": "Vintage car for couple and shuttle for family."
+    },
+    {
+      "id": 12,
+      "name": "Linen & Lights Rentals",
+      "supplierType": "Rentals",
+      "phone": "+40 731 200 011",
+      "email": "rentals@linenlights.ro",
+      "basePrice": 1250,
+      "notes": "Gold chairs, linen upgrades and outdoor fairy lights."
+    }
+  ],
+  "eventSuppliers": [
+    {
+      "eventId": 1,
+      "supplierId": 1,
+      "collaborationStatus": "confirmed",
+      "notes": "Venue contract signed."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 2,
+      "collaborationStatus": "confirmed",
+      "notes": "Advance paid, final balance due wedding week."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 3,
+      "collaborationStatus": "confirmed",
+      "notes": "Advance paid, drone approved by venue."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 4,
+      "collaborationStatus": "confirmed",
+      "notes": "Paid in full."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 5,
+      "collaborationStatus": "confirmed",
+      "notes": "Playlist review scheduled."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 6,
+      "collaborationStatus": "confirmed",
+      "notes": "Final palette pending approval."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 7,
+      "collaborationStatus": "confirmed",
+      "notes": "Seating chart and welcome sign included."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 8,
+      "collaborationStatus": "proposal",
+      "notes": "Cake tasting pending."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 9,
+      "collaborationStatus": "confirmed",
+      "notes": "Paid in full."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 10,
+      "collaborationStatus": "confirmed",
+      "notes": "Advance paid."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 11,
+      "collaborationStatus": "proposal",
+      "notes": "Awaiting transport route confirmation."
+    },
+    {
+      "eventId": 1,
+      "supplierId": 12,
+      "collaborationStatus": "confirmed",
+      "notes": "Advance paid."
+    },
+    {
+      "eventId": 2,
+      "supplierId": 4,
+      "collaborationStatus": "confirmed",
+      "notes": "Ballroom reserved."
+    }
+  ],
+  "scheduleItems": [
+    {
+      "id": 101,
+      "eventId": 1,
+      "title": "Bride and groom prep",
+      "startTime": "2026-06-20T08:30:00.000Z",
+      "durationMinutes": 180,
+      "location": "Rosewood Gardens suites",
+      "description": "Hair, makeup, details photos and getting ready."
+    },
+    {
+      "id": 102,
+      "eventId": 1,
+      "title": "First look and couple photos",
+      "startTime": "2026-06-20T12:00:00.000Z",
+      "durationMinutes": 75,
+      "location": "Rose Garden",
+      "description": "Private first look followed by couple portraits."
+    },
+    {
+      "id": 103,
+      "eventId": 1,
+      "title": "Family photos",
+      "startTime": "2026-06-20T13:30:00.000Z",
+      "durationMinutes": 60,
+      "location": "Rose Garden",
+      "description": "Immediate family and godparents."
+    },
+    {
+      "id": 104,
+      "eventId": 1,
+      "title": "Guest arrival",
+      "startTime": "2026-06-20T15:15:00.000Z",
+      "durationMinutes": 45,
+      "location": "Main entrance",
+      "description": "Welcome drinks and seating."
+    },
+    {
+      "id": 105,
+      "eventId": 1,
+      "title": "Ceremony",
+      "startTime": "2026-06-20T16:00:00.000Z",
+      "durationMinutes": 45,
+      "location": "Rose Garden",
+      "description": "Outdoor ceremony with string quartet."
+    },
+    {
+      "id": 106,
+      "eventId": 1,
+      "title": "Cocktail hour",
+      "startTime": "2026-06-20T16:45:00.000Z",
+      "durationMinutes": 75,
+      "location": "Terrace",
+      "description": "Canapes, drinks and group photos."
+    },
+    {
+      "id": 107,
+      "eventId": 1,
+      "title": "Dinner service",
+      "startTime": "2026-06-20T18:30:00.000Z",
+      "durationMinutes": 120,
+      "location": "Glass Pavilion",
+      "description": "Seated dinner with speeches between courses."
+    },
+    {
+      "id": 108,
+      "eventId": 1,
+      "title": "First dance",
+      "startTime": "2026-06-20T20:45:00.000Z",
+      "durationMinutes": 15,
+      "location": "Glass Pavilion dance floor",
+      "description": "Couple first dance then open dance floor."
+    },
+    {
+      "id": 109,
+      "eventId": 1,
+      "title": "Cake cutting",
+      "startTime": "2026-06-20T22:15:00.000Z",
+      "durationMinutes": 20,
+      "location": "Glass Pavilion",
+      "description": "Cake cutting and dessert table opening."
+    },
+    {
+      "id": 110,
+      "eventId": 1,
+      "title": "Late-night dinner",
+      "startTime": "2026-06-20T23:30:00.000Z",
+      "durationMinutes": 45,
+      "location": "Glass Pavilion",
+      "description": "Warm dinner and coffee service."
+    },
+    {
+      "id": 3,
+      "eventId": 2,
+      "title": "First Dance",
+      "startTime": "2026-08-08T20:30:00.000Z",
+      "durationMinutes": 15,
+      "location": "Main Ballroom",
+      "description": "First dance followed by live band."
+    }
+  ]
+}

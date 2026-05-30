@@ -1,0 +1,16 @@
+{
+  "name": "everafter-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSON-backed API for the EverAfter wedding planner project",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
