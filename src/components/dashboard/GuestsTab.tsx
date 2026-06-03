@@ -27,10 +27,13 @@ import {
   getCurrentWeddingEvent,
   getGuests,
   getGuestStats,
+  getMenuCatalog,
   getMenuById,
+  refreshMenuCatalog,
   saveGuests,
   type DashboardGuest,
   type GuestStatus,
+  type WeddingMenu,
 } from "@/lib/weddingData";
 import { api } from "@/lib/api";
 
@@ -130,17 +133,42 @@ function StatusControl({
 
 const GuestsTab = () => {
   const [guests, setGuests] = useState<DashboardGuest[]>(() => getGuests());
-  const [bookedMenus] = useState(() => getBookedMenus());
+  const [menus, setMenus] = useState<WeddingMenu[]>(() => getMenuCatalog());
   const [search, setSearch] = useState("");
   const [filterGroup, setFilterGroup] = useState<string>("all");
-  const [newGuest, setNewGuest] = useState(() => emptyGuest(getBookedMenus()[0]?.id));
+  const [newGuest, setNewGuest] = useState(() => emptyGuest(getBookedMenus(getMenuCatalog())[0]?.id));
   const [dialogOpen, setDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [isDraggingImport, setIsDraggingImport] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const stats = getGuestStats(guests);
+  const bookedMenus = getBookedMenus(menus);
   const hasBookedMenus = bookedMenus.length > 0;
+
+  useEffect(() => {
+    let isMounted = true;
+
+    refreshMenuCatalog()
+      .then((remoteMenus) => {
+        if (!isMounted) {
+          return;
+        }
+
+        const remoteBookedMenus = getBookedMenus(remoteMenus);
+        setMenus(remoteMenus);
+        setNewGuest((currentGuest) => (
+          currentGuest.menuId || !remoteBookedMenus[0]?.id
+            ? currentGuest
+            : { ...currentGuest, menuId: remoteBookedMenus[0].id }
+        ));
+      })
+      .catch(() => undefined);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const eventId = getCurrentWeddingEvent()?.id;
@@ -599,7 +627,7 @@ const GuestsTab = () => {
 
       <div className="space-y-2">
         {filteredGuests.map((guest, index) => {
-          const menu = getMenuById(guest.menuId);
+          const menu = getMenuById(guest.menuId, menus);
 
           return (
             <motion.div

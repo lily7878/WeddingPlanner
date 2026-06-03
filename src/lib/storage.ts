@@ -21,6 +21,7 @@ export interface SharedEvent {
   name: string;
   type: string;
   date: string;
+  venueId?: number | null;
   venue: string;
   guestCount: number;
   status: "pending" | "confirmed" | "rejected" | "completed";
@@ -106,6 +107,7 @@ const demoWeddingsByAccountId: Record<string, SharedEvent> = {
     name: "Ana & Vlad Wedding",
     type: "Wedding",
     date: "2026-06-20",
+    venueId: 1,
     venue: "Rosewood Gardens",
     guestCount: 120,
     status: "confirmed",
@@ -122,6 +124,7 @@ const demoWeddingsByAccountId: Record<string, SharedEvent> = {
     name: "Bianca & Matei Wedding",
     type: "Wedding",
     date: "2026-08-08",
+    venueId: 2,
     venue: "The Grand Ballroom",
     guestCount: 180,
     status: "confirmed",
@@ -138,6 +141,7 @@ const demoWeddingsByAccountId: Record<string, SharedEvent> = {
     name: "Mara & Andrei Wedding",
     type: "Wedding",
     date: "2026-09-12",
+    venueId: 3,
     venue: "Lakeside Pavilion",
     guestCount: 75,
     status: "pending",
@@ -154,6 +158,7 @@ const demoWeddingsByAccountId: Record<string, SharedEvent> = {
     name: "Diana & Radu Wedding",
     type: "Wedding",
     date: "2026-10-04",
+    venueId: 4,
     venue: "Vineyard Estate",
     guestCount: 95,
     status: "pending",
@@ -223,6 +228,20 @@ const setCurrentUser = (account: StoredAccount) => {
   if (demoWedding) {
     localStorage.setItem("everafter_venue", demoWedding.venue);
     localStorage.setItem("everafter_event", JSON.stringify(demoWedding));
+  } else {
+    const existingWedding = getSharedEvents().find((event) =>
+      event.ownerId === account.id ||
+      event.ownerEmail === account.email ||
+      event.createdBy === account.email,
+    );
+
+    if (existingWedding) {
+      localStorage.setItem("everafter_venue", existingWedding.venue);
+      localStorage.setItem("everafter_event", JSON.stringify(existingWedding));
+    } else {
+      localStorage.removeItem("everafter_venue");
+      localStorage.removeItem("everafter_event");
+    }
   }
 
   return currentUser;
@@ -231,6 +250,8 @@ const setCurrentUser = (account: StoredAccount) => {
 export const signOut = () => {
   localStorage.removeItem(CURRENT_USER_KEY);
   localStorage.removeItem(ROLE_KEY);
+  localStorage.removeItem("everafter_venue");
+  localStorage.removeItem("everafter_event");
 };
 
 export const registerPlannerAccount = ({
@@ -306,11 +327,13 @@ export const saveCurrentWedding = ({
   date,
   guestCount,
   venue,
+  venueId,
 }: {
   name: string;
   date: string;
   guestCount: number;
   venue: string;
+  venueId?: number | null;
 }) => {
   const currentUser = getCurrentUser();
 
@@ -328,6 +351,7 @@ export const saveCurrentWedding = ({
     name,
     type: "Wedding",
     date,
+    venueId: venueId ?? null,
     venue,
     guestCount,
     status: existing?.status ?? "pending",

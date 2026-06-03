@@ -1,4 +1,4 @@
-import { useRef, useState, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type SetStateAction } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Download, GripVertical, Plus, Settings2, Trash2, Upload, UserPlus, X } from "lucide-react";
@@ -11,10 +11,14 @@ import { toast } from "sonner";
 import {
   getCurrentWeddingVenue,
   getGuests,
+  getMenuCatalog,
   getMenuById,
+  refreshMenuCatalog,
+  refreshVenueCatalog,
   saveGuests,
   type DashboardGuest,
   type GuestGroup,
+  type WeddingMenu,
 } from "@/lib/weddingData";
 
 interface TableGuest {
@@ -113,8 +117,9 @@ function applyState<T>(currentValue: T, nextValue: SetStateAction<T>) {
 }
 
 const TableOrganization = () => {
-  const venue = getCurrentWeddingVenue();
+  const [venue, setVenue] = useState(() => getCurrentWeddingVenue());
   const venueCapacity = venue?.maxCapacity || 500;
+  const [menus, setMenus] = useState<WeddingMenu[]>(() => getMenuCatalog());
   const [regularTableSeats, setRegularTableSeats] = useState(DEFAULT_TABLE_SEATS);
   const [godparentPairs, setGodparentPairs] = useState(DEFAULT_GODPARENT_PAIRS);
   const [seating, setSeating] = useState(() => buildInitialSeating(DEFAULT_TABLE_SEATS, DEFAULT_GODPARENT_PAIRS));
@@ -143,6 +148,26 @@ const TableOrganization = () => {
   const canAddTable = totalSeats + regularTableSeats <= venueCapacity;
   const remainingVenueSeats = Math.max(venueCapacity - totalSeats, 0);
   const headTableLabels = getHeadTableLabels(godparentPairs);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    Promise.all([
+      refreshMenuCatalog(),
+      refreshVenueCatalog().catch(() => []),
+    ])
+      .then(([remoteMenus]) => {
+        if (isMounted) {
+          setMenus(remoteMenus);
+          setVenue(getCurrentWeddingVenue());
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const updateStoredGuestTable = (guestId: number, tableId: number | null) => {
     saveGuests(getGuests().map((guest) => (
@@ -429,9 +454,9 @@ const TableOrganization = () => {
   const exportCSV = () => {
     const rows = [["FirstName", "LastName", "Group", "Menu", "Table", "Seat"]];
     tables.forEach((table) => table.seats.forEach((guest, index) => {
-      if (guest) rows.push([guest.firstName, guest.lastName, guest.group, getMenuById(guest.menuId)?.name || "", table.name, `Seat ${index + 1}`]);
+      if (guest) rows.push([guest.firstName, guest.lastName, guest.group, getMenuById(guest.menuId, menus)?.name || "", table.name, `Seat ${index + 1}`]);
     }));
-    pool.forEach((guest) => rows.push([guest.firstName, guest.lastName, guest.group, getMenuById(guest.menuId)?.name || "", "Unassigned", ""]));
+    pool.forEach((guest) => rows.push([guest.firstName, guest.lastName, guest.group, getMenuById(guest.menuId, menus)?.name || "", "Unassigned", ""]));
     const csv = rows.map((row) => row.join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -469,7 +494,7 @@ const TableOrganization = () => {
   const renderSeatBubble = (guest: TableGuest | null, table: EventTable, seatIndex: number, seatLabel?: string) => {
     const colors = guest ? groupColors[guest.group] : null;
     const seatKey = `${table.id}-${seatIndex}`;
-    const menuName = guest ? getMenuById(guest.menuId)?.name : undefined;
+    const menuName = guest ? getMenuById(guest.menuId, menus)?.name : undefined;
 
     return (
       <div
@@ -777,7 +802,7 @@ const TableOrganization = () => {
           <AnimatePresence>
             {pool.map((guest) => {
               const colors = groupColors[guest.group];
-              const menu = getMenuById(guest.menuId);
+              const menu = getMenuById(guest.menuId, menus);
 
               return (
                 <motion.div

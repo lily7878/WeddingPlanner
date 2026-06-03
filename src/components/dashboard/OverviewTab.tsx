@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -19,7 +20,11 @@ import {
   getCurrentWeddingEvent,
   getGuests,
   getGuestStats,
+  getMenuCatalog,
+  refreshMenuCatalog,
+  refreshVenueCatalog,
   getTotalBudget,
+  type WeddingMenu,
 } from "@/lib/weddingData";
 
 const formatDate = (date?: string) => {
@@ -50,13 +55,14 @@ const getDaysUntil = (date?: string) => {
 const chartColors = ["#5f7f67", "#e0a84f", "#d97757", "#7c6f91", "#94a3b8"];
 
 const OverviewTab = () => {
+  const [menus, setMenus] = useState<WeddingMenu[]>(() => getMenuCatalog());
   const event = getCurrentWeddingEvent();
   const guests = getGuests();
   const stats = getGuestStats(guests);
-  const bookedMenus = getBookedMenus();
+  const bookedMenus = getBookedMenus(menus);
   const daysUntil = getDaysUntil(event?.date);
   const totalBudget = getTotalBudget();
-  const { automaticRows, totalEstimated, totalPaid } = getBudgetSummary([]);
+  const { automaticRows, totalEstimated, totalPaid } = getBudgetSummary([], menus);
   const assignedGuests = guests.filter((guest) => guest.status === "confirmed" && guest.tableId).length;
   const confirmedGuests = guests.filter((guest) => guest.status === "confirmed");
   const menuCoverage = confirmedGuests.length
@@ -74,6 +80,25 @@ const OverviewTab = () => {
   if (budgetLeft > 0) {
     budgetChartData.push({ name: "Budget Left", value: budgetLeft });
   }
+
+  useEffect(() => {
+    let isMounted = true;
+
+    Promise.all([
+      refreshMenuCatalog(),
+      refreshVenueCatalog().catch(() => undefined),
+    ])
+      .then(([remoteMenus]) => {
+        if (isMounted) {
+          setMenus(remoteMenus);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const rsvpData = [
     { label: "Confirmed", value: stats.confirmed, color: "bg-emerald-500", textColor: "text-emerald-700" },

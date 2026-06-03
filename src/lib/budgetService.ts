@@ -4,6 +4,7 @@ import {
   getGuests,
   getMenuById,
   getVendors,
+  type WeddingMenu,
 } from "@/lib/weddingData";
 import { getCurrentUser } from "@/lib/storage";
 import { api } from "@/lib/api";
@@ -105,10 +106,13 @@ function getDemoBudgetSeed() {
   return demoBudgetItemsByAccountId[user.id]?.map((item) => ({ ...item })) || [];
 }
 
-export function getAutomaticBudgetRows(): BudgetRow[] {
+export function getAutomaticBudgetRows(menuCatalog?: WeddingMenu[]): BudgetRow[] {
   const venue = getCurrentWeddingVenue();
   const confirmedGuests = getGuests().filter((guest) => guest.status === "confirmed");
-  const menuTotal = confirmedGuests.reduce((sum, guest) => sum + (getMenuById(guest.menuId)?.pricePerPerson || 0), 0);
+  const menuTotal = confirmedGuests.reduce(
+    (sum, guest) => sum + (getMenuById(guest.menuId, menuCatalog)?.pricePerPerson || 0),
+    0,
+  );
   const guestsWithoutMenu = confirmedGuests.filter((guest) => !guest.menuId).length;
   const rows: BudgetRow[] = [];
 
@@ -196,8 +200,8 @@ export function saveBudgetItems(items: BudgetItem[]) {
   }
 }
 
-export function getBudgetSummary(items: BudgetItem[]) {
-  const automaticRows = getAutomaticBudgetRows();
+export function getBudgetSummary(items: BudgetItem[], menuCatalog?: WeddingMenu[]) {
+  const automaticRows = getAutomaticBudgetRows(menuCatalog);
   const allRows: BudgetRow[] = [...automaticRows, ...items];
   const automaticTotal = automaticRows.reduce((sum, row) => sum + row.estimated, 0);
   const automaticPaid = automaticRows

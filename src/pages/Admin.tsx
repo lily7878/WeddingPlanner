@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   ShieldCheck,
+  UtensilsCrossed,
   UserRound,
   Users,
 } from "lucide-react";
@@ -22,6 +23,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { api, EventHall } from "@/lib/api";
 import {
@@ -32,6 +35,7 @@ import {
   getSharedEvents,
   signOut,
 } from "@/lib/storage";
+import { saveMenuCatalog, type WeddingMenu } from "@/lib/weddingData";
 import { toast } from "sonner";
 
 const formatDate = (value?: string) => {
@@ -49,22 +53,27 @@ const getAccountName = (account: Account) =>
 const getEventOwner = (event: SharedEvent) =>
   event.ownerName || event.ownerEmail || event.createdBy || "Unknown account";
 
-const statusStyles: Record<SharedEvent["status"], string> = {
-  pending: "bg-amber-100 text-amber-700 border-amber-200",
-  confirmed: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  rejected: "bg-red-100 text-red-700 border-red-200",
-  completed: "bg-slate-100 text-slate-700 border-slate-200",
-};
+const menuTypes: Array<WeddingMenu["type"]> = ["traditional", "vegan", "vegetarian", "fasting"];
+const menuTiers: Array<WeddingMenu["tier"]> = ["simple", "premium"];
+const menuSectionTitles: Array<WeddingMenu["sections"][number]["title"]> = [
+  "Appetizer",
+  "Soup / Broth",
+  "Main Course",
+  "Dessert",
+  "Dinner",
+];
 
 const Admin = () => {
   const navigate = useNavigate();
   const [accounts, setAccounts] = useState<Account[]>(() => getAccounts());
   const [events, setEvents] = useState<SharedEvent[]>(() => getSharedEvents());
   const [venues, setVenues] = useState<EventHall[]>([]);
-  const [activeView, setActiveView] = useState<"accounts" | "weddings" | "halls">("accounts");
+  const [menus, setMenus] = useState<WeddingMenu[]>([]);
+  const [activeView, setActiveView] = useState<"accounts" | "weddings" | "halls" | "menus">("accounts");
   const [query, setQuery] = useState("");
   const [currentUser] = useState(() => getCurrentUser());
   const [hallDialogOpen, setHallDialogOpen] = useState(false);
+  const [menuDialogOpen, setMenuDialogOpen] = useState(false);
   const [newHall, setNewHall] = useState({
     name: "",
     type: "Event Hall",
@@ -74,8 +83,18 @@ const Admin = () => {
     minCapacity: "",
     maxCapacity: "",
     estimatedPrice: "",
+    latitude: "",
+    longitude: "",
     image: "",
     amenities: "",
+  });
+  const [newMenu, setNewMenu] = useState({
+    name: "",
+    type: "traditional" as WeddingMenu["type"],
+    tier: "simple" as WeddingMenu["tier"],
+    pricePerPerson: "",
+    description: "",
+    sections: "",
   });
   const [selectedEventId, setSelectedEventId] = useState<number | null>(() => {
     const firstEvent = getSharedEvents()[0];
@@ -97,12 +116,14 @@ const Admin = () => {
       setAccounts(getAccounts());
 
       try {
-        const [apiEvents, apiVenues] = await Promise.all([
+        const [apiEvents, apiVenues, apiMenus] = await Promise.all([
           api.getEvents(),
           api.getVenues(),
+          api.getMenus(),
         ]);
         setEvents(apiEvents);
         setVenues(apiVenues);
+        setMenus(saveMenuCatalog(apiMenus));
       } catch (error) {
         setEvents(getSharedEvents());
         toast.error(
@@ -125,7 +146,8 @@ const Admin = () => {
   const plannerAccounts = accounts.filter((account) => account.role === "planner");
   const adminAccounts = accounts.filter((account) => account.role === "admin");
   const totalGuests = events.reduce((sum, event) => sum + Number(event.guestCount || 0), 0);
-  const pendingWeddings = events.filter((event) => event.status === "pending").length;
+  const averageMenuPrice = menus.reduce((sum, menu) => sum + Number(menu.pricePerPerson || 0), 0) /
+    Math.max(menus.length, 1);
 
   const eventCountsByOwner = useMemo(() => {
     return events.reduce<Record<string, number>>((acc, event) => {
@@ -141,12 +163,17 @@ const Admin = () => {
   });
 
   const filteredEvents = events.filter((event) => {
-    const haystack = `${event.name} ${event.venue} ${event.ownerName} ${event.ownerEmail} ${event.status}`.toLowerCase();
+    const haystack = `${event.name} ${event.venue} ${event.ownerName} ${event.ownerEmail}`.toLowerCase();
     return haystack.includes(query.toLowerCase());
   });
 
   const filteredVenues = venues.filter((venue) => {
     const haystack = `${venue.name} ${venue.type} ${venue.address}`.toLowerCase();
+    return haystack.includes(query.toLowerCase());
+  });
+
+  const filteredMenus = menus.filter((menu) => {
+    const haystack = `${menu.name} ${menu.type} ${menu.tier} ${menu.description}`.toLowerCase();
     return haystack.includes(query.toLowerCase());
   });
 
@@ -164,6 +191,25 @@ const Admin = () => {
       return;
     }
 
+    const latitude = newHall.latitude === "" ? null : Number(newHall.latitude);
+    const longitude = newHall.longitude === "" ? null : Number(newHall.longitude);
+
+    if (
+      (latitude === null && longitude !== null) ||
+      (latitude !== null && longitude === null)
+    ) {
+      toast.error("Latitude and longitude must be added together");
+      return;
+    }
+
+    if (
+      (latitude !== null && (Number.isNaN(latitude) || latitude < -90 || latitude > 90)) ||
+      (longitude !== null && (Number.isNaN(longitude) || longitude < -180 || longitude > 180))
+    ) {
+      toast.error("Coordinates are outside the valid range");
+      return;
+    }
+
     try {
       const createdHall = await api.createVenue({
         name: newHall.name,
@@ -175,6 +221,8 @@ const Admin = () => {
         maxCapacity: Number(newHall.maxCapacity),
         estimatedPrice: Number(newHall.estimatedPrice) || 0,
         price: Number(newHall.estimatedPrice) || 0,
+        latitude,
+        longitude,
         image: newHall.image,
         amenities: newHall.amenities
           .split(",")
@@ -192,6 +240,8 @@ const Admin = () => {
         minCapacity: "",
         maxCapacity: "",
         estimatedPrice: "",
+        latitude: "",
+        longitude: "",
         image: "",
         amenities: "",
       });
@@ -199,6 +249,58 @@ const Admin = () => {
       toast.success("Event hall added");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not add event hall");
+    }
+  };
+
+  const parseMenuSections = () =>
+    newMenu.sections
+      .split("\n")
+      .map((line) => {
+        const [rawTitle, rawItems = ""] = line.split(":");
+        const title = rawTitle.trim();
+        const validTitle = menuSectionTitles.includes(title as WeddingMenu["sections"][number]["title"])
+          ? title as WeddingMenu["sections"][number]["title"]
+          : "Main Course";
+        const items = rawItems
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        return { title: validTitle, items };
+      })
+      .filter((section) => section.items.length > 0);
+
+  const handleCreateMenu = async () => {
+    if (!newMenu.name || !newMenu.pricePerPerson) {
+      toast.error("Name and price per person are required");
+      return;
+    }
+
+    try {
+      const createdMenu = await api.createMenu({
+        name: newMenu.name,
+        type: newMenu.type,
+        tier: newMenu.tier,
+        pricePerPerson: Number(newMenu.pricePerPerson),
+        description: newMenu.description,
+        sections: parseMenuSections(),
+        tags: [],
+      });
+      const nextMenus = saveMenuCatalog([...menus, createdMenu]);
+
+      setMenus(nextMenus);
+      setNewMenu({
+        name: "",
+        type: "traditional",
+        tier: "simple",
+        pricePerPerson: "",
+        description: "",
+        sections: "",
+      });
+      setMenuDialogOpen(false);
+      toast.success("Menu added");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not add menu");
     }
   };
 
@@ -237,6 +339,7 @@ const Admin = () => {
             { label: "Accounts", value: accounts.length, icon: Users, color: "text-sage-dark" },
             { label: "Weddings", value: events.length, icon: Heart, color: "text-rose-600" },
             { label: "Event Halls", value: venues.length, icon: Building2, color: "text-violet-600" },
+            { label: "Menus", value: menus.length, icon: UtensilsCrossed, color: "text-amber-600" },
             { label: "Total Guests", value: totalGuests, icon: CalendarIcon, color: "text-emerald-600" },
           ].map((stat, index) => (
             <motion.div
@@ -254,12 +357,6 @@ const Admin = () => {
             </motion.div>
           ))}
         </section>
-
-        {pendingWeddings > 0 && (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            {pendingWeddings} wedding{pendingWeddings > 1 ? "s are" : " is"} newly submitted by couples or planners.
-          </div>
-        )}
 
         <section className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex rounded-xl bg-sage-light/50 p-1 w-fit">
@@ -299,6 +396,18 @@ const Admin = () => {
             >
               Event Halls
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveView("menus")}
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-semibold transition-all",
+                activeView === "menus"
+                  ? "bg-white text-sage-dark shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              Menus
+            </button>
           </div>
 
           <div className="relative w-full lg:w-80">
@@ -306,7 +415,7 @@ const Admin = () => {
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search accounts, weddings or halls"
+              placeholder="Search accounts, weddings, halls or menus"
               className="pl-10 bg-white/70"
             />
           </div>
@@ -443,9 +552,6 @@ const Admin = () => {
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="outline" className={cn("capitalize", statusStyles[event.status])}>
-                      {event.status}
-                    </Badge>
                     <Badge variant="secondary">by {getEventOwner(event)}</Badge>
                   </div>
                 </motion.button>
@@ -512,7 +618,7 @@ const Admin = () => {
               )}
             </aside>
           </section>
-        ) : (
+        ) : activeView === "halls" ? (
           <section className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6">
             <div className="space-y-3">
               {filteredVenues.map((venue, index) => (
@@ -554,6 +660,12 @@ const Admin = () => {
                             <span className="flex items-center gap-1">
                               <Phone className="w-3 h-3" />
                               {venue.phone}
+                            </span>
+                          )}
+                          {typeof venue.latitude === "number" && typeof venue.longitude === "number" && (
+                            <span className="flex items-center gap-1">
+                              <MapPin className="w-3 h-3" />
+                              {venue.latitude.toFixed(5)}, {venue.longitude.toFixed(5)}
                             </span>
                           )}
                         </div>
@@ -690,6 +802,34 @@ const Admin = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="grid gap-2">
+                        <Label>Latitude</Label>
+                        <Input
+                          type="number"
+                          step="0.000001"
+                          value={newHall.latitude}
+                          onChange={(event) =>
+                            setNewHall({ ...newHall, latitude: event.target.value })
+                          }
+                          className="bg-white/60"
+                          placeholder="44.427171"
+                        />
+                      </div>
+                      <div className="grid gap-2">
+                        <Label>Longitude</Label>
+                        <Input
+                          type="number"
+                          step="0.000001"
+                          value={newHall.longitude}
+                          onChange={(event) =>
+                            setNewHall({ ...newHall, longitude: event.target.value })
+                          }
+                          className="bg-white/60"
+                          placeholder="26.124891"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid gap-2">
                         <Label>Min Capacity</Label>
                         <Input
                           type="number"
@@ -753,6 +893,194 @@ const Admin = () => {
                     </div>
                     <Button onClick={handleCreateHall} className="h-11 rounded-xl bg-sage hover:bg-sage-dark">
                       Add Event Hall
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </aside>
+          </section>
+        ) : (
+          <section className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6">
+            <div className="space-y-3">
+              {filteredMenus.map((menu, index) => (
+                <motion.div
+                  key={menu.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.04 }}
+                  className="glass-card p-5"
+                >
+                  <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                    <div className="flex gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-sage-light flex items-center justify-center">
+                        <UtensilsCrossed className="w-6 h-6 text-sage-dark" />
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="font-display text-xl font-semibold text-foreground">
+                            {menu.name}
+                          </h2>
+                          <Badge variant="secondary" className="capitalize">{menu.type}</Badge>
+                          <Badge variant="outline" className="capitalize">{menu.tier}</Badge>
+                        </div>
+                        <p className="mt-2 text-sm text-muted-foreground">
+                          {menu.description || "No description added."}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {(menu.sections || []).slice(0, 5).map((section) => (
+                            <span
+                              key={section.title}
+                              className="rounded-full bg-sage-light px-2.5 py-1 text-xs font-semibold text-sage-dark"
+                            >
+                              {section.title}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-white/60 p-3 text-sm md:min-w-36">
+                      <p className="text-xs text-muted-foreground">Price / person</p>
+                      <p className="font-display text-2xl font-bold text-sage-dark">
+                        ${Number(menu.pricePerPerson || 0).toLocaleString()}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+
+              {filteredMenus.length === 0 && (
+                <div className="glass-card p-10 text-center text-muted-foreground">
+                  No menus match your search.
+                </div>
+              )}
+            </div>
+
+            <aside className="glass-card p-5 h-fit xl:sticky xl:top-6">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-sage-dark">
+                    Add Menu
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Menus are saved through the API in `server/data/db.json`.
+                  </p>
+                </div>
+                <UtensilsCrossed className="w-8 h-8 text-sage-dark" />
+              </div>
+
+              <div className="mt-4 space-y-3 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Total menus</span>
+                  <strong>{menus.length}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Average price</span>
+                  <strong>${Math.round(averageMenuPrice).toLocaleString()}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Premium menus</span>
+                  <strong>{menus.filter((menu) => menu.tier === "premium").length}</strong>
+                </div>
+              </div>
+
+              <Dialog open={menuDialogOpen} onOpenChange={setMenuDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="mt-5 w-full rounded-xl bg-sage hover:bg-sage-dark">
+                    <Plus className="mr-2 h-4 w-4" />
+                    New Menu
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="glass max-h-[86vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle className="font-display">New Menu</DialogTitle>
+                  </DialogHeader>
+                  <div className="mt-4 grid gap-4">
+                    <div className="grid gap-2">
+                      <Label>Name</Label>
+                      <Input
+                        value={newMenu.name}
+                        onChange={(event) => setNewMenu({ ...newMenu, name: event.target.value })}
+                        className="bg-white/60"
+                        placeholder="Traditional Premium Menu"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="grid gap-2">
+                        <Label>Type</Label>
+                        <Select
+                          value={newMenu.type}
+                          onValueChange={(value) =>
+                            setNewMenu({ ...newMenu, type: value as WeddingMenu["type"] })
+                          }
+                        >
+                          <SelectTrigger className="bg-white/60">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {menuTypes.map((type) => (
+                              <SelectItem key={type} value={type}>
+                                {type}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="grid gap-2">
+                        <Label>Tier</Label>
+                        <Select
+                          value={newMenu.tier}
+                          onValueChange={(value) =>
+                            setNewMenu({ ...newMenu, tier: value as WeddingMenu["tier"] })
+                          }
+                        >
+                          <SelectTrigger className="bg-white/60">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {menuTiers.map((tier) => (
+                              <SelectItem key={tier} value={tier}>
+                                {tier}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="grid gap-2">
+                        <Label>Price / Person</Label>
+                        <Input
+                          type="number"
+                          value={newMenu.pricePerPerson}
+                          onChange={(event) =>
+                            setNewMenu({ ...newMenu, pricePerPerson: event.target.value })
+                          }
+                          className="bg-white/60"
+                          placeholder="110"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid gap-2">
+                      <Label>Description</Label>
+                      <Textarea
+                        value={newMenu.description}
+                        onChange={(event) =>
+                          setNewMenu({ ...newMenu, description: event.target.value })
+                        }
+                        className="bg-white/60"
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label>Sections</Label>
+                      <Textarea
+                        value={newMenu.sections}
+                        onChange={(event) =>
+                          setNewMenu({ ...newMenu, sections: event.target.value })
+                        }
+                        className="min-h-32 bg-white/60"
+                        placeholder={"Appetizer: canapes, cheese selection\nMain Course: beef tenderloin, potato gratin\nDessert: wedding cake, macarons"}
+                      />
+                    </div>
+                    <Button onClick={handleCreateMenu} className="h-11 rounded-xl bg-sage hover:bg-sage-dark">
+                      Add Menu
                     </Button>
                   </div>
                 </DialogContent>

@@ -18,13 +18,18 @@ import {
 import { formatCurrency } from "@/lib/formatters";
 import {
   getCurrentWeddingEvent,
+  getMenuCatalog,
+  refreshMenuCatalog,
+  refreshVenueCatalog,
   getTotalBudget,
   saveTotalBudget,
+  type WeddingMenu,
 } from "@/lib/weddingData";
 import { api } from "@/lib/api";
 
 const BudgetTab = () => {
   const [items, setItems] = useState<BudgetItem[]>(() => getBudgetItems());
+  const [menus, setMenus] = useState<WeddingMenu[]>(() => getMenuCatalog());
   const [totalBudget, setTotalBudget] = useState(() => getTotalBudget());
   const [budgetDraft, setBudgetDraft] = useState(() => {
     const storedBudget = getTotalBudget();
@@ -35,7 +40,7 @@ const BudgetTab = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState<{ name: string; estimated: string; actual: string; category: string }>({ name: "", estimated: "", actual: "", category: "" });
 
-  const { allRows, automaticTotal, totalEstimated, totalPaid } = getBudgetSummary(items);
+  const { allRows, automaticTotal, totalEstimated, totalPaid } = getBudgetSummary(items, menus);
   const remaining = totalBudget ? totalBudget - totalEstimated : 0;
   const pct = totalBudget ? Math.round((totalEstimated / totalBudget) * 100) : 0;
 
@@ -60,6 +65,25 @@ const BudgetTab = () => {
         if (remoteItems.length > 0) {
           setItems(remoteItems);
           saveBudgetItems(remoteItems);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    Promise.all([
+      refreshMenuCatalog(),
+      refreshVenueCatalog().catch(() => undefined),
+    ])
+      .then(([remoteMenus]) => {
+        if (isMounted) {
+          setMenus(remoteMenus);
         }
       })
       .catch(() => undefined);

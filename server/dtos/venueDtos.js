@@ -23,6 +23,20 @@ function optionalNumber(body, key, fallback = 0) {
   return parsed;
 }
 
+function optionalCoordinate(body, key, min, max) {
+  const value = body[key];
+  if (value === undefined || value === null || value === "") {
+    return null;
+  }
+
+  const parsed = Number(value);
+  if (Number.isNaN(parsed) || parsed < min || parsed > max) {
+    throw httpError(400, `${key} must be between ${min} and ${max}`);
+  }
+
+  return parsed;
+}
+
 function optionalStringArray(body, key) {
   const value = body[key];
   if (value === undefined || value === null) {
@@ -65,6 +79,8 @@ function createVenueDto(body) {
     maxCapacity,
     price: estimatedPrice,
     estimatedPrice,
+    latitude: optionalCoordinate(body, "latitude", -90, 90),
+    longitude: optionalCoordinate(body, "longitude", -180, 180),
     image: optionalString(body, "image"),
     amenities: optionalStringArray(body, "amenities"),
   };
@@ -81,6 +97,8 @@ function updateVenueDto(body) {
     "maxCapacity",
     "price",
     "estimatedPrice",
+    "latitude",
+    "longitude",
     "image",
     "amenities",
   ];
@@ -93,6 +111,10 @@ function updateVenueDto(body) {
 
     if (["minCapacity", "maxCapacity", "price", "estimatedPrice"].includes(key)) {
       update[key] = optionalNumber(body, key);
+    } else if (key === "latitude") {
+      update[key] = optionalCoordinate(body, key, -90, 90);
+    } else if (key === "longitude") {
+      update[key] = optionalCoordinate(body, key, -180, 180);
     } else if (key === "amenities") {
       update[key] = optionalStringArray(body, key);
     } else {

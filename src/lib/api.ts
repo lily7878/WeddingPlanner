@@ -1,7 +1,7 @@
 import type { SharedEvent } from "@/lib/storage";
 import type { BudgetItem } from "@/lib/budgetService";
 import type { WeddingTodo } from "@/lib/todoService";
-import type { DashboardGuest, WeddingVendor } from "@/lib/weddingData";
+import type { DashboardGuest, WeddingMenu, WeddingVendor } from "@/lib/weddingData";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
@@ -16,10 +16,17 @@ export interface EventHall {
   maxCapacity: number;
   price?: number;
   estimatedPrice?: number;
+  latitude?: number | null;
+  longitude?: number | null;
   image?: string;
   amenities?: string[];
   createdAt?: string;
   updatedAt?: string;
+}
+
+interface AvailableVenueFilters {
+  date: string;
+  guestCount: number;
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -110,6 +117,22 @@ export const api = {
   },
   getVenues() {
     return request<EventHall[]>("/api/Venues");
+  },
+  getMenus() {
+    return request<WeddingMenu[]>("/api/Menus");
+  },
+  createMenu(menu: Omit<WeddingMenu, "id">) {
+    return request<WeddingMenu>("/api/Menus", {
+      method: "POST",
+      body: JSON.stringify(menu),
+    });
+  },
+  getAvailableVenues({ date, guestCount }: AvailableVenueFilters) {
+    const params = new URLSearchParams({
+      date,
+      guestCount: String(guestCount),
+    });
+    return request<EventHall[]>(`/api/Venues/available?${params.toString()}`);
   },
   createVenue(venue: Omit<EventHall, "id" | "createdAt" | "updatedAt">) {
     return request<EventHall>("/api/Venues", {

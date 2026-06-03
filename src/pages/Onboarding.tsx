@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -20,43 +20,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { api } from "@/lib/api";
+import { api, EventHall } from "@/lib/api";
 import { getCurrentUser, getSharedEvents, saveCurrentWedding, setSharedEvents } from "@/lib/storage";
-
-const venues = [
-  {
-    id: 1,
-    name: "Rosewood Gardens",
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&q=80",
-    minCapacity: 50,
-    maxCapacity: 200,
-    type: "Garden",
-  },
-  {
-    id: 2,
-    name: "The Grand Ballroom",
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&q=80",
-    minCapacity: 100,
-    maxCapacity: 500,
-    type: "Indoor",
-  },
-  {
-    id: 3,
-    name: "Lakeside Pavilion",
-    image: "https://images.unsplash.com/photo-1478146059778-26028b07395a?w=400&q=80",
-    minCapacity: 30,
-    maxCapacity: 150,
-    type: "Waterfront",
-  },
-  {
-    id: 4,
-    name: "Vineyard Estate",
-    image: "https://images.unsplash.com/photo-1510076857177-7470076d4098?w=400&q=80",
-    minCapacity: 80,
-    maxCapacity: 300,
-    type: "Countryside",
-  },
-];
 
 const steps = [
   { icon: Heart, label: "Wedding Details" },
@@ -71,9 +36,13 @@ const Onboarding = () => {
   const [date, setDate] = useState<Date>();
   const [guestCount, setGuestCount] = useState("");
   const [selectedVenue, setSelectedVenue] = useState<number | null>(null);
+  const [availableVenues, setAvailableVenues] = useState<EventHall[]>([]);
+  const [venuesLoading, setVenuesLoading] = useState(false);
+  const [venuesError, setVenuesError] = useState("");
   const navigate = useNavigate();
 
   const guestNum = parseInt(guestCount) || 0;
+  const selectedDateKey = date ? format(date, "yyyy-MM-dd") : "";
 
   useEffect(() => {
     const currentUser = getCurrentUser();
@@ -88,15 +57,52 @@ const Onboarding = () => {
     }
   }, [navigate]);
 
-  const availableVenues = useMemo(
-    () => venues.filter((venue) => guestNum >= venue.minCapacity && guestNum <= venue.maxCapacity),
-    [guestNum],
-  );
+  useEffect(() => {
+    if (step !== 3 || !selectedDateKey || guestNum <= 0) {
+      return;
+    }
 
-  const unavailableVenues = useMemo(
-    () => venues.filter((venue) => guestNum < venue.minCapacity || guestNum > venue.maxCapacity),
-    [guestNum],
-  );
+    let isCurrentRequest = true;
+    setVenuesLoading(true);
+    setVenuesError("");
+
+    api
+      .getAvailableVenues({ date: selectedDateKey, guestCount: guestNum })
+      .then((venuesFromDatabase) => {
+        if (!isCurrentRequest) {
+          return;
+        }
+
+        setAvailableVenues(venuesFromDatabase);
+        setSelectedVenue((currentVenueId) =>
+          currentVenueId && venuesFromDatabase.some((venue) => venue.id === currentVenueId)
+            ? currentVenueId
+            : null,
+        );
+      })
+      .catch((error) => {
+        if (!isCurrentRequest) {
+          return;
+        }
+
+        setAvailableVenues([]);
+        setSelectedVenue(null);
+        setVenuesError(
+          error instanceof Error
+            ? error.message
+            : "Could not load event halls from the database.",
+        );
+      })
+      .finally(() => {
+        if (isCurrentRequest) {
+          setVenuesLoading(false);
+        }
+      });
+
+    return () => {
+      isCurrentRequest = false;
+    };
+  }, [step, selectedDateKey, guestNum]);
 
   const nextStep = async () => {
     if (step === 0 && !eventName.trim()) {
@@ -109,35 +115,51 @@ const Onboarding = () => {
       return;
     }
 
-    if (step === 2 && !guestCount) {
-      toast.error("Please enter the number of guests");
+    if (step === 2 && guestNum <= 0) {
+      toast.error("Please enter a valid number of guests");
       return;
     }
 
     if (step < 3) {
-      if (step === 2 && selectedVenue) {
-        const stillAvailable = venues.find(
-          (venue) =>
-            venue.id === selectedVenue &&
-            guestNum >= venue.minCapacity &&
-            guestNum <= venue.maxCapacity,
-        );
-
-        if (!stillAvailable) {
-          setSelectedVenue(null);
-        }
+      if (step === 2) {
+        setSelectedVenue(null);
       }
 
       setStep(step + 1);
       return;
     }
 
-    const venueName = venues.find((venue) => venue.id === selectedVenue)?.name || "To be decided";
+    let verifiedVenue = selectedVenue
+      ? availableVenues.find((venue) => venue.id === selectedVenue)
+      : undefined;
+
+    if (selectedVenue && selectedDateKey) {
+      try {
+        const freshVenues = await api.getAvailableVenues({
+          date: selectedDateKey,
+          guestCount: guestNum,
+        });
+        setAvailableVenues(freshVenues);
+        verifiedVenue = freshVenues.find((venue) => venue.id === selectedVenue);
+      } catch {
+        toast.error("Could not verify venue availability. Please try again.");
+        return;
+      }
+
+      if (!verifiedVenue) {
+        setSelectedVenue(null);
+        toast.error("That venue is no longer available for this date and guest count.");
+        return;
+      }
+    }
+
+    const venueName = verifiedVenue?.name || "To be decided";
     const wedding = saveCurrentWedding({
       name: eventName.trim(),
-      date: date?.toISOString() ?? new Date().toISOString(),
+      date: selectedDateKey || new Date().toISOString(),
       guestCount: guestNum,
       venue: venueName,
+      venueId: verifiedVenue?.id ?? null,
     });
 
     try {
@@ -358,7 +380,19 @@ const Onboarding = () => {
                   </p>
                 </div>
 
-                {availableVenues.length > 0 ? (
+                {venuesLoading ? (
+                  <div className="text-center py-6">
+                    <Sparkles className="w-10 h-10 mx-auto text-sage mb-2 animate-pulse" />
+                    <p className="text-sm text-muted-foreground">
+                      Checking available event halls...
+                    </p>
+                  </div>
+                ) : venuesError ? (
+                  <div className="text-center py-6">
+                    <AlertCircle className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
+                    <p className="text-sm text-muted-foreground">{venuesError}</p>
+                  </div>
+                ) : availableVenues.length > 0 ? (
                   <div className="grid grid-cols-2 gap-4">
                     {availableVenues.map((venue) => (
                       <button
@@ -397,38 +431,8 @@ const Onboarding = () => {
                   <div className="text-center py-6">
                     <AlertCircle className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
                     <p className="text-sm text-muted-foreground">
-                      No venues match {guestNum} guests. Try adjusting your guest count.
+                      No venues are available for {guestNum} guests on this date.
                     </p>
-                  </div>
-                )}
-
-                {unavailableVenues.length > 0 && availableVenues.length > 0 && (
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-2 font-medium">
-                      Not available for {guestNum} guests:
-                    </p>
-                    <div className="grid grid-cols-2 gap-4 opacity-40 pointer-events-none">
-                      {unavailableVenues.map((venue) => (
-                        <div
-                          key={venue.id}
-                          className="relative rounded-xl overflow-hidden border-2 border-transparent"
-                        >
-                          <img
-                            src={venue.image}
-                            alt={venue.name}
-                            className="w-full h-28 object-cover grayscale"
-                          />
-                          <div className="p-3 bg-white/80 backdrop-blur-sm">
-                            <p className="font-display font-semibold text-sm text-muted-foreground">
-                              {venue.name}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {venue.type} - {venue.minCapacity}-{venue.maxCapacity} guests
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 )}
               </motion.div>
