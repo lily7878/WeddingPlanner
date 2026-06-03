@@ -23,6 +23,11 @@ import {
   signIn,
 } from "@/lib/storage";
 import type { DashboardGuest, WeddingMenu, WeddingVendor } from "@/lib/weddingData";
+import {
+  getBookedMenuIds,
+  saveMenuCatalog,
+  toggleBookedMenu,
+} from "@/lib/weddingData";
 
 const guestHeaders = [
   "FirstName",
@@ -159,6 +164,7 @@ describe("storage and authentication", () => {
       date: "2026-09-12",
       guestCount: 75,
       venue: "Lakeside Pavilion",
+      venueId: 3,
     });
 
     vi.setSystemTime(new Date("2026-05-11T10:30:00.000Z"));
@@ -168,6 +174,7 @@ describe("storage and authentication", () => {
       date: "2026-09-12",
       guestCount: 90,
       venue: "Rosewood Gardens",
+      venueId: 1,
     });
 
     const events = getSharedEvents();
@@ -177,9 +184,56 @@ describe("storage and authentication", () => {
       ownerEmail: "couple@example.com",
       guestCount: 90,
       venue: "Rosewood Gardens",
+      venueId: 1,
       status: "pending",
       updatedAt: "2026-05-11T10:30:00.000Z",
     });
+  });
+
+  it("does not carry the previous planner wedding into a different account", () => {
+    registerPlannerAccount({
+      email: "daria@example.com",
+      password: "secret",
+      firstName: "Daria",
+      lastName: "Planner",
+    });
+
+    saveCurrentWedding({
+      name: "Daria & Alex Wedding",
+      date: "2026-09-12",
+      guestCount: 80,
+      venue: "Lakeside Pavilion",
+      venueId: 3,
+    });
+
+    registerPlannerAccount({
+      email: "paula@example.com",
+      password: "secret",
+      firstName: "Paula",
+      lastName: "Planner",
+    });
+
+    expect(JSON.parse(localStorage.getItem("everafter_event") || "null")).toBeNull();
+    expect(getCurrentUser()).toMatchObject({
+      email: "paula@example.com",
+      firstName: "Paula",
+    });
+  });
+
+  it("allows only one booked menu per menu type", () => {
+    const menus = saveMenuCatalog([
+      makeMenu({ id: "traditional-simple", type: "traditional", tier: "simple" }),
+      makeMenu({ id: "traditional-premium", type: "traditional", tier: "premium" }),
+      makeMenu({ id: "vegan-simple", type: "vegan", tier: "simple" }),
+    ]);
+
+    expect(toggleBookedMenu("traditional-simple", menus)).toEqual(["traditional-simple"]);
+    expect(toggleBookedMenu("traditional-premium", menus)).toEqual(["traditional-premium"]);
+    expect(toggleBookedMenu("vegan-simple", menus)).toEqual([
+      "traditional-premium",
+      "vegan-simple",
+    ]);
+    expect(getBookedMenuIds(menus)).toEqual(["traditional-premium", "vegan-simple"]);
   });
 });
 

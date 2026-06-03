@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Beef, CakeSlice, CheckCircle2, Leaf, Soup, Users, UtensilsCrossed } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/formatters";
 import {
   getBookedMenuIds,
+  getMenuCatalog,
   getGuests,
-  STANDARD_MENUS,
+  refreshMenuCatalog,
   toggleBookedMenu,
   type WeddingMenu,
 } from "@/lib/weddingData";
@@ -49,17 +50,20 @@ const sectionIcons: Record<WeddingMenu["sections"][number]["title"], typeof Uten
 };
 
 const MenusTab = () => {
-  const [bookedMenuIds, setBookedMenuIds] = useState(() => getBookedMenuIds());
+  const [menus, setMenus] = useState<WeddingMenu[]>(() => getMenuCatalog());
+  const [bookedMenuIds, setBookedMenuIds] = useState(() => getBookedMenuIds(getMenuCatalog()));
   const [selectedMenuId, setSelectedMenuId] = useState<string | null>(null);
   const [typeFilter, setTypeFilter] = useState<WeddingMenu["type"] | "all">("all");
   const [tierFilter, setTierFilter] = useState<WeddingMenu["tier"] | "all">("all");
+  const [menusLoading, setMenusLoading] = useState(false);
+  const [menusError, setMenusError] = useState("");
 
   const guests = getGuests();
-  const selectedMenu = STANDARD_MENUS.find((menu) => menu.id === selectedMenuId);
+  const selectedMenu = menus.find((menu) => menu.id === selectedMenuId);
   const guestsWithMenu = guests.filter((guest) => Boolean(guest.menuId));
   const guestsWithoutMenu = guests.length - guestsWithMenu.length;
   const bookedMenuStats = bookedMenuIds
-    .map((menuId) => STANDARD_MENUS.find((menu) => menu.id === menuId))
+    .map((menuId) => menus.find((menu) => menu.id === menuId))
     .filter(Boolean)
     .map((menu) => {
       const assignedGuests = guests.filter((guest) => guest.menuId === menu.id);
@@ -70,16 +74,66 @@ const MenusTab = () => {
         confirmed: assignedGuests.filter((guest) => guest.status === "confirmed").length,
       };
     });
-  const filteredMenus = STANDARD_MENUS.filter((menu) => {
+  const filteredMenus = menus.filter((menu) => {
     const matchesType = typeFilter === "all" || menu.type === typeFilter;
     const matchesTier = tierFilter === "all" || menu.tier === tierFilter;
     return matchesType && matchesTier;
   });
 
+  useEffect(() => {
+    let isMounted = true;
+    setMenusLoading(menus.length === 0);
+    setMenusError("");
+
+    refreshMenuCatalog()
+      .then((remoteMenus) => {
+        if (!isMounted) {
+          return;
+        }
+
+        setMenus(remoteMenus);
+        setBookedMenuIds(getBookedMenuIds(remoteMenus));
+        setSelectedMenuId((currentMenuId) =>
+          currentMenuId && remoteMenus.some((menu) => menu.id === currentMenuId)
+            ? currentMenuId
+            : null,
+        );
+      })
+      .catch((error) => {
+        if (!isMounted) {
+          return;
+        }
+
+        setMenusError(error instanceof Error ? error.message : "Could not load menus from database.");
+      })
+      .finally(() => {
+        if (isMounted) {
+          setMenusLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleToggleBooked = (menuId: string) => {
-    const nextMenuIds = toggleBookedMenu(menuId);
+    const selectedMenu = menus.find((menu) => menu.id === menuId);
+    const replacedMenu = selectedMenu
+      ? bookedMenuIds
+          .map((bookedMenuId) => menus.find((menu) => menu.id === bookedMenuId))
+          .find((menu) => menu && menu.type === selectedMenu.type && menu.id !== menuId)
+      : undefined;
+    const nextMenuIds = toggleBookedMenu(menuId, menus);
     setBookedMenuIds(nextMenuIds);
-    toast.success(nextMenuIds.includes(menuId) ? "Menu booked" : "Menu unbooked");
+
+    if (!nextMenuIds.includes(menuId)) {
+      toast.success("Menu unbooked");
+    } else if (replacedMenu) {
+      toast.success(`${selectedMenu?.name} replaced ${replacedMenu.name} for ${typeLabels[replacedMenu.type]}`);
+    } else {
+      toast.success("Menu booked");
+    }
   };
 
   return (
@@ -87,9 +141,21 @@ const MenusTab = () => {
       <div className="text-center">
         <h2 className="font-display text-2xl font-bold text-sage-dark">Menu Selection</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Standard menus available for every event hall.
+          Menus available from the database for every event hall.
         </p>
       </div>
+
+      {menusLoading && (
+        <div className="glass-card p-8 text-center text-sm text-muted-foreground">
+          Loading menus from database...
+        </div>
+      )}
+
+      {!menusLoading && menusError && menus.length === 0 && (
+        <div className="glass-card p-8 text-center text-sm text-muted-foreground">
+          {menusError}
+        </div>
+      )}
 
       <div className="glass-card p-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -255,6 +321,11 @@ const MenusTab = () => {
               </motion.div>
             );
           })}
+          {!menusLoading && filteredMenus.length === 0 && menus.length > 0 && (
+            <div className="glass-card p-8 text-center text-sm text-muted-foreground md:col-span-2">
+              No menus match the selected filters.
+            </div>
+          )}
         </div>
       ) : (
         <div className="space-y-4">

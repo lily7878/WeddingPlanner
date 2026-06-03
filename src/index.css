@@ -118,4 +118,11 @@
   .glass-card {
     @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-md rounded-2xl;
   }
+  .venue-map-marker span {
+    @apply relative block h-7 w-7 rounded-full border-4 border-white bg-rose-500 shadow-lg;
+  }
+  .venue-map-marker span::after {
+    content: "";
+    @apply absolute left-1/2 top-full h-0 w-0 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[10px] border-l-transparent border-r-transparent border-t-rose-500;
+  }
 }

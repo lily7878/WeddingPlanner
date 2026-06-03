@@ -75,12 +75,12 @@
       "venue": "Lakeside Pavilion",
       "guestCount": 0,
       "estimatedGuests": 75,
-      "totalBudget": 28000,
+      "totalBudget": 90000,
       "notes": "Small lakeside event. Venue and date selected, details pending.",
       "status": "pending",
       "createdBy": "calin.planner@example.com",
       "createdAt": "2026-05-03T08:45:00.000Z",
-      "updatedAt": "2026-05-03T08:45:00.000Z"
+      "updatedAt": "2026-06-03T14:08:28.498Z"
     },
     {
       "id": 4,
@@ -117,6 +117,42 @@
       "createdBy": "ioana@example.com",
       "createdAt": "2026-05-05T12:30:00.000Z",
       "updatedAt": "2026-05-05T12:30:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "Paula",
+      "type": "Wedding",
+      "date": "2026-06-18T21:00:00.000Z",
+      "eventDate": "2026-06-18T21:00:00.000Z",
+      "venueId": null,
+      "menuId": null,
+      "venue": "The Grand Ballroom",
+      "guestCount": 150,
+      "estimatedGuests": 150,
+      "totalBudget": 0,
+      "notes": "",
+      "status": "pending",
+      "createdBy": "paula@gmail.com",
+      "createdAt": "2026-06-03T14:11:33.758Z",
+      "updatedAt": "2026-06-03T14:11:33.758Z"
+    },
+    {
+      "id": 7,
+      "name": "Daria's Wedding",
+      "type": "Wedding",
+      "date": "2026-06-20",
+      "eventDate": "2026-06-20",
+      "venueId": 7,
+      "menuId": null,
+      "venue": "Wonderland",
+      "guestCount": 150,
+      "estimatedGuests": 150,
+      "totalBudget": 300000,
+      "notes": "",
+      "status": "pending",
+      "createdBy": "daria@gmail.com",
+      "createdAt": "2026-06-03T14:59:01.682Z",
+      "updatedAt": "2026-06-03T14:59:21.684Z"
     }
   ],
   "venues": [
@@ -131,6 +167,8 @@
       "maxCapacity": 200,
       "price": 12000,
       "estimatedPrice": 12000,
+      "latitude": 44.4271712,
+      "longitude": 26.1248909,
       "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80",
       "amenities": [
         "Parking",
@@ -152,6 +190,8 @@
       "maxCapacity": 500,
       "price": 22000,
       "estimatedPrice": 22000,
+      "latitude": 44.7259842,
+      "longitude": 26.1715001,
       "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80",
       "amenities": [
         "Valet",
@@ -173,6 +213,8 @@
       "maxCapacity": 150,
       "price": 9800,
       "estimatedPrice": 9800,
+      "latitude": 44.5664109,
+      "longitude": 25.9389422,
       "image": "https://images.unsplash.com/photo-1478146059778-26028b07395a?w=800&q=80",
       "amenities": [
         "Dock Ceremony",
@@ -194,6 +236,8 @@
       "maxCapacity": 300,
       "price": 16000,
       "estimatedPrice": 16000,
+      "latitude": 44.6891853,
+      "longitude": 26.1593393,
       "image": "https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800&q=80",
       "amenities": [
         "Wine Cellar",
@@ -215,6 +259,8 @@
       "maxCapacity": 350,
       "price": 18500,
       "estimatedPrice": 18500,
+      "latitude": 44.533058,
+      "longitude": 25.7989039,
       "image": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80",
       "amenities": [
         "LED Wall",
@@ -236,6 +282,8 @@
       "maxCapacity": 120,
       "price": 7500,
       "estimatedPrice": 7500,
+      "latitude": 44.4589035,
+      "longitude": 26.0834009,
       "image": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800&q=80",
       "amenities": [
         "Courtyard",
@@ -245,6 +293,24 @@
       ],
       "createdAt": "2026-05-01T09:25:00.000Z",
       "updatedAt": "2026-05-01T09:25:00.000Z"
+    },
+    {
+      "id": 7,
+      "name": "Wonderland",
+      "type": "Event Hall",
+      "address": "Feleacu, 5A",
+      "phone": "",
+      "website": "",
+      "minCapacity": 34,
+      "maxCapacity": 300,
+      "price": 3500,
+      "estimatedPrice": 3500,
+      "latitude": 46.7146865,
+      "longitude": 23.6181378,
+      "image": "https://honeypot0.s3.amazonaws.com/1702307668403-gallery-WONDERLAND%20CLUJ%20RESORT%20%281%29.webp",
+      "amenities": [],
+      "createdAt": "2026-06-03T14:05:32.605Z",
+      "updatedAt": "2026-06-03T14:05:32.605Z"
     }
   ],
   "guests": [
@@ -995,6 +1061,69 @@
       "plusOne": false,
       "createdAt": "2026-05-02T10:35:00.000Z",
       "updatedAt": "2026-05-03T10:35:00.000Z"
+    },
+    {
+      "id": 17,
+      "eventId": 3,
+      "tableId": 1,
+      "menuId": "",
+      "firstName": "Mara",
+      "lastName": "Popescu",
+      "email": "mara@example.com",
+      "phone": "+40 722 200 001",
+      "age": 30,
+      "gender": "female",
+      "dietaryRequirements": "vegetarian",
+      "group": "family",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "notes": "",
+      "plusOne": false,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-06-03T14:06:55.852Z",
+      "updatedAt": "2026-06-03T14:10:25.544Z"
+    },
+    {
+      "id": 1780495628781,
+      "eventId": 3,
+      "tableId": 1,
+      "menuId": "",
+      "firstName": "Maria",
+      "lastName": "Popescu",
+      "email": "",
+      "phone": "",
+      "age": "",
+      "gender": "",
+      "dietaryRequirements": "none",
+      "group": "friends",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "notes": "",
+      "plusOne": true,
+      "plusOneForGuestId": null,
+      "createdAt": "2026-06-03T14:07:08.793Z",
+      "updatedAt": "2026-06-03T14:10:25.544Z"
+    },
+    {
+      "id": 1780495632702,
+      "eventId": 3,
+      "tableId": 1,
+      "menuId": "",
+      "firstName": "Maria Popescu's",
+      "lastName": "+1",
+      "email": "",
+      "phone": "",
+      "age": "",
+      "gender": "",
+      "dietaryRequirements": "none",
+      "group": "friends",
+      "rsvpStatus": "confirmed",
+      "status": "confirmed",
+      "notes": "",
+      "plusOne": false,
+      "plusOneForGuestId": 1780495628781,
+      "createdAt": "2026-06-03T14:07:12.708Z",
+      "updatedAt": "2026-06-03T14:10:25.544Z"
     }
   ],
   "menus": [
@@ -1388,6 +1517,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "traditional-premium-romanian-menu",
+      "name": "Traditional Premium Romanian Menu",
+      "type": "traditional",
+      "tier": "premium",
+      "price": 145,
+      "pricePerPerson": 145,
+      "description": "A premium Romanian wedding menu with classic starters, warm courses, dessert and late-night dinner.",
+      "sections": [
+        {
+          "title": "Appetizer",
+          "items": [
+            "beef salad bites",
+            "smoked salmon canapes",
+            "chicken roulade",
+            "cheese selection",
+            "prosciutto with melon"
+          ]
+        },
+        {
+          "title": "Soup / Broth",
+          "items": [
+            "chicken soup with homemade noodles"
+          ]
+        },
+        {
+          "title": "Main Course",
+          "items": [
+            "sarmale with polenta and sour cream",
+            "pork tenderloin with herb potatoes",
+            "grilled vegetables"
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            "wedding cake",
+            "mini eclairs",
+            "fruit tartlets"
+          ]
+        },
+        {
+          "title": "Dinner",
+          "items": [
+            "warm steak platter",
+            "artisan sausages",
+            "pickles",
+            "bread basket"
+          ]
+        }
+      ],
+      "createdAt": "2026-06-03T15:37:57.729Z",
+      "updatedAt": "2026-06-03T15:37:57.729Z"
     }
   ],
   "weddingTables": [
@@ -1590,7 +1773,7 @@
       "id": 4,
       "eventId": 3,
       "title": "Choose ceremony layout",
-      "dueDate": "2026-06-18",
+      "dueDate": "2026-06-18T00:00:00.000Z",
       "status": "pending",
       "priority": "medium",
       "category": "Venue",
@@ -1855,6 +2038,45 @@
       "expenseDate": "2026-05-04",
       "createdAt": "2026-05-04T09:00:00.000Z",
       "updatedAt": "2026-05-04T09:00:00.000Z"
+    },
+    {
+      "id": 120,
+      "eventId": 3,
+      "supplierId": 8,
+      "paymentStatus": "advance",
+      "description": "Light Story Films",
+      "amount": 2200,
+      "paidAmount": 800,
+      "remainingAmount": 1400,
+      "expenseDate": "2026-06-03",
+      "createdAt": "2026-06-03T14:10:41.850Z",
+      "updatedAt": "2026-06-03T14:10:41.850Z"
+    },
+    {
+      "id": 121,
+      "eventId": 3,
+      "supplierId": 9,
+      "paymentStatus": "pending",
+      "description": "Urban Beats DJ",
+      "amount": 1200,
+      "paidAmount": 0,
+      "remainingAmount": 1200,
+      "expenseDate": "2026-06-03",
+      "createdAt": "2026-06-03T14:10:41.850Z",
+      "updatedAt": "2026-06-03T14:10:41.850Z"
+    },
+    {
+      "id": 122,
+      "eventId": 3,
+      "supplierId": 1780495699299,
+      "paymentStatus": "paid",
+      "description": "Arcada",
+      "amount": 900,
+      "paidAmount": 900,
+      "remainingAmount": 0,
+      "expenseDate": "2026-06-03",
+      "createdAt": "2026-06-03T14:10:41.850Z",
+      "updatedAt": "2026-06-03T14:10:41.850Z"
     }
   ],
   "suppliers": [
@@ -1923,21 +2145,21 @@
     },
     {
       "id": 8,
-      "name": "Amour Cake House",
-      "supplierType": "Cake",
-      "phone": "+40 731 200 007",
-      "email": "orders@amourcake.ro",
-      "basePrice": 850,
-      "notes": "Three-tier cake, tasting scheduled."
+      "name": "Light Story Films",
+      "supplierType": "Videography",
+      "phone": "+40 722 600 001",
+      "email": "office@lightstory.ro",
+      "basePrice": 2200,
+      "notes": "Highlights clip included"
     },
     {
       "id": 9,
-      "name": "Glow Bridal Studio",
-      "supplierType": "Makeup",
-      "phone": "+40 731 200 008",
-      "email": "bookings@glowbridal.ro",
-      "basePrice": 650,
-      "notes": "Bride makeup trial and wedding day makeup."
+      "name": "Urban Beats DJ",
+      "supplierType": "Music / DJ",
+      "phone": "+40 722 600 002",
+      "email": "bookings@urbanbeats.ro",
+      "basePrice": 1200,
+      "notes": "Playlist draft needed"
     },
     {
       "id": 10,
@@ -1965,6 +2187,15 @@
       "email": "rentals@linenlights.ro",
       "basePrice": 1250,
       "notes": "Gold chairs, linen upgrades and outdoor fairy lights."
+    },
+    {
+      "id": 1780495699299,
+      "name": "Arcada",
+      "supplierType": "Decorations",
+      "phone": "",
+      "email": "",
+      "basePrice": 900,
+      "notes": ""
     }
   ],
   "eventSuppliers": [
@@ -2045,6 +2276,24 @@
       "supplierId": 4,
       "collaborationStatus": "confirmed",
       "notes": "Ballroom reserved."
+    },
+    {
+      "eventId": 3,
+      "supplierId": 8,
+      "collaborationStatus": "confirmed",
+      "notes": "Highlights clip included"
+    },
+    {
+      "eventId": 3,
+      "supplierId": 9,
+      "collaborationStatus": "confirmed",
+      "notes": "Playlist draft needed"
+    },
+    {
+      "eventId": 3,
+      "supplierId": 1780495699299,
+      "collaborationStatus": "confirmed",
+      "notes": ""
     }
   ],
   "scheduleItems": [

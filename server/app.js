@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const eventsRouter = require("./routes/events");
+const menusRouter = require("./routes/menus");
 const venuesRouter = require("./routes/venues");
 
 const app = express();
@@ -12,11 +13,12 @@ app.get("/", (_req, res) => {
   res.json({
     name: "EverAfter API",
     status: "ok",
-    endpoints: ["/api/Events", "/api/Events/:eventId/Guests", "/api/Venues"],
+    endpoints: ["/api/Events", "/api/Events/:eventId/Guests", "/api/Menus", "/api/Venues"],
   });
 });
 
 app.use("/api/Events", eventsRouter);
+app.use("/api/Menus", menusRouter);
 app.use("/api/Venues", venuesRouter);
 
 app.use((req, res) => {

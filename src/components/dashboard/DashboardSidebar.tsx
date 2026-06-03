@@ -1,10 +1,8 @@
 import { cn } from "@/lib/utils";
-import { useNavigate } from "react-router-dom";
 import {
   Users, MapPin, UtensilsCrossed, LayoutGrid, ListTodo,
-  ShoppingBag, DollarSign, Heart, LogOut, LayoutDashboard,
+  ShoppingBag, DollarSign, Heart, LayoutDashboard,
 } from "lucide-react";
-import { signOut } from "@/lib/storage";
 
 const tabs = [
   { id: "overview", label: "Dashboard", icon: LayoutDashboard },
@@ -23,7 +21,6 @@ interface Props {
 }
 
 const DashboardSidebar = ({ activeTab, onTabChange }: Props) => {
-  const navigate = useNavigate();
   return (
     <aside className="w-64 min-h-screen bg-white/60 backdrop-blur-xl border-r border-border p-4 flex flex-col">
       {/* Logo */}
@@ -54,12 +51,6 @@ const DashboardSidebar = ({ activeTab, onTabChange }: Props) => {
           </button>
         ))}
       </nav>
-
-      {/* Logout */}
-      <button onClick={() => { signOut(); navigate("/"); }} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all mt-2">
-        <LogOut className="w-4 h-4" />
-        Sign Out
-      </button>
     </aside>
   );
 };

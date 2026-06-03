@@ -49,9 +49,18 @@ export interface WeddingMenu {
 export interface WeddingVenueInfo {
   id: number;
   name: string;
+  type?: string;
+  address?: string;
+  phone?: string;
+  website?: string;
   minCapacity: number;
   maxCapacity: number;
   price: number;
+  estimatedPrice?: number;
+  latitude?: number | null;
+  longitude?: number | null;
+  image?: string;
+  amenities?: string[];
 }
 
 export interface WeddingEventInfo extends SharedEvent {
@@ -74,6 +83,8 @@ export interface WeddingVendor {
 
 const GUESTS_PREFIX = "everafter_guests";
 const BOOKED_MENUS_PREFIX = "everafter_booked_menus";
+const MENUS_PREFIX = "everafter_menus";
+const VENUES_PREFIX = "everafter_venues";
 const TOTAL_BUDGET_PREFIX = "everafter_total_budget";
 const VENDORS_PREFIX = "everafter_vendors";
 const DEMO_SEED_VERSION = "rich-ana-2026-05-07";
@@ -93,144 +104,14 @@ export const VENDOR_CATEGORIES = [
   "Other",
 ];
 
-export const STANDARD_VENUES: WeddingVenueInfo[] = [
-  { id: 1, name: "Rosewood Gardens", minCapacity: 50, maxCapacity: 200, price: 12000 },
-  { id: 2, name: "The Grand Ballroom", minCapacity: 100, maxCapacity: 500, price: 22000 },
-  { id: 3, name: "Lakeside Pavilion", minCapacity: 30, maxCapacity: 150, price: 9800 },
-  { id: 4, name: "Vineyard Estate", minCapacity: 80, maxCapacity: 300, price: 16000 },
-  { id: 5, name: "Crystal Hall", minCapacity: 120, maxCapacity: 350, price: 18500 },
-  { id: 6, name: "Casa cu Tei", minCapacity: 40, maxCapacity: 120, price: 7500 },
-];
-
-export const STANDARD_MENUS: WeddingMenu[] = [
-  {
-    id: "traditional-simple",
-    name: "Traditional Simple Menu",
-    type: "traditional",
-    tier: "simple",
-    pricePerPerson: 70,
-    description: "Classic wedding dishes with familiar flavors and a light dessert table.",
-    sections: [
-      { title: "Appetizer", items: ["Mini cream cheese canapes", "Chicken roulade", "Beef salad", "Cherry tomatoes with mozzarella", "Homemade meatballs"] },
-      { title: "Soup / Broth", items: ["Clear chicken soup with noodles"] },
-      { title: "Main Course", items: ["Grilled chicken breast", "Roasted potatoes with rosemary", "Cabbage salad"] },
-      { title: "Dessert", items: ["Wedding cake", "Mini eclairs"] },
-      { title: "Dinner", items: ["Traditional sarmale with polenta and sour cream"] },
-    ],
-    tags: ["Classic", "Balanced"],
-  },
-  {
-    id: "traditional-premium",
-    name: "Traditional Premium Menu",
-    type: "traditional",
-    tier: "premium",
-    pricePerPerson: 110,
-    description: "A richer traditional package with upgraded mains, late-night snacks and premium desserts.",
-    sections: [
-      { title: "Appetizer", items: ["Chicken terrine with pistachio", "Smoked salmon with horseradish cream", "Prosciutto with melon", "Fine cheese selection", "Savory mushroom tart"] },
-      { title: "Soup / Broth", items: ["Beef sour soup with chili pepper and sour cream"] },
-      { title: "Main Course", items: ["Beef tenderloin with green peppercorn sauce", "Duck leg confit", "Baby vegetables in butter", "Potato gratin"] },
-      { title: "Dessert", items: ["Wedding cake", "Premium candy bar", "Macarons"] },
-      { title: "Dinner", items: ["Vine leaf sarmale", "Warm platter with artisan sausages and pickles"] },
-    ],
-    tags: ["Premium", "Late snack"],
-  },
-  {
-    id: "vegan-simple",
-    name: "Vegan Simple Menu",
-    type: "vegan",
-    tier: "simple",
-    pricePerPerson: 68,
-    description: "Plant-based seasonal dishes with bright salads, grains and fruit desserts.",
-    sections: [
-      { title: "Appetizer", items: ["Hummus with flatbread", "Eggplant spread", "Tomato bruschetta", "Zucchini rolls", "Marinated olives"] },
-      { title: "Soup / Broth", items: ["Vegetable cream soup with croutons"] },
-      { title: "Main Course", items: ["Chickpea stew with basmati rice", "Grilled vegetables", "Green salad"] },
-      { title: "Dessert", items: ["Dairy-free fruit tart", "Fresh fruit"] },
-      { title: "Dinner", items: ["Fasting-style sarmale with polenta"] },
-    ],
-    tags: ["Plant-based", "Light"],
-  },
-  {
-    id: "vegan-premium",
-    name: "Vegan Premium Menu",
-    type: "vegan",
-    tier: "premium",
-    pricePerPerson: 98,
-    description: "Elevated vegan plates with refined starters, rich mains and artisan sweets.",
-    sections: [
-      { title: "Appetizer", items: ["Vegan mezze", "Avocado tartare", "Stuffed mushrooms", "Raw vegetable rolls", "Cashew herb cream"] },
-      { title: "Soup / Broth", items: ["Mushroom cream soup with truffle oil"] },
-      { title: "Main Course", items: ["Quinoa-stuffed eggplant", "Celery root puree", "Grilled asparagus"] },
-      { title: "Dessert", items: ["Raw vegan chocolate cake", "Vegan pralines"] },
-      { title: "Dinner", items: ["Premium fasting-style sarmale with wild mushrooms", "Warm roasted vegetable platter"] },
-    ],
-    tags: ["Plant-based", "Premium"],
-  },
-  {
-    id: "vegetarian-simple",
-    name: "Vegetarian Simple Menu",
-    type: "vegetarian",
-    tier: "simple",
-    pricePerPerson: 66,
-    description: "Comfortable vegetarian choices with dairy and egg options.",
-    sections: [
-      { title: "Appetizer", items: ["Caprese with basil", "Spinach tart", "Mushroom bruschetta", "Cheese roulade", "Raw vegetable salad"] },
-      { title: "Soup / Broth", items: ["Tomato cream soup with basil"] },
-      { title: "Main Course", items: ["Mushroom risotto", "Vegetable gratin", "Mixed salad"] },
-      { title: "Dessert", items: ["Cheesecake", "Wedding cake"] },
-      { title: "Dinner", items: ["Baked pasta with mozzarella and tomato sauce"] },
-    ],
-    tags: ["Vegetarian", "Comfort"],
-  },
-  {
-    id: "vegetarian-premium",
-    name: "Vegetarian Premium Menu",
-    type: "vegetarian",
-    tier: "premium",
-    pricePerPerson: 96,
-    description: "A polished vegetarian package with richer starters, pasta and plated dessert.",
-    sections: [
-      { title: "Appetizer", items: ["Burrata with confit tomatoes", "Goat cheese tart", "Portobello mushrooms", "Aged cheese selection", "Mini leek quiche"] },
-      { title: "Soup / Broth", items: ["Truffle and mushroom cream soup"] },
-      { title: "Main Course", items: ["Fresh pasta with porcini mushrooms", "Parmesan risotto", "Asparagus with butter"] },
-      { title: "Dessert", items: ["Pistachio mousse", "Wedding cake", "Mini fruit tarts"] },
-      { title: "Dinner", items: ["Vegetarian lasagna", "Warm platter with breaded cheese and vegetables"] },
-    ],
-    tags: ["Vegetarian", "Premium"],
-  },
-  {
-    id: "fasting-simple",
-    name: "Fasting Simple Menu",
-    type: "fasting",
-    tier: "simple",
-    pricePerPerson: 62,
-    description: "Simple fasting-friendly dishes without meat, dairy or eggs.",
-    sections: [
-      { title: "Appetizer", items: ["White bean spread", "Vegetable relish", "Eggplant spread", "Marinated mushrooms", "Fresh vegetables"] },
-      { title: "Soup / Broth", items: ["Vegetable sour soup"] },
-      { title: "Main Course", items: ["Fasting-style stuffed peppers", "Boiled potatoes", "Pickle salad"] },
-      { title: "Dessert", items: ["Fasting-style apple pie", "Seasonal fruit"] },
-      { title: "Dinner", items: ["Fasting-style sarmale with polenta"] },
-    ],
-    tags: ["Fasting", "Simple"],
-  },
-  {
-    id: "fasting-premium",
-    name: "Fasting Premium Menu",
-    type: "fasting",
-    tier: "premium",
-    pricePerPerson: 90,
-    description: "A more festive fasting package with generous starters and refined plant-based mains.",
-    sections: [
-      { title: "Appetizer", items: ["Fasting-style antipasti", "Beet hummus", "Vegetable tartare", "Garlic mushrooms", "Roasted pepper rolls"] },
-      { title: "Soup / Broth", items: ["Red lentil cream soup"] },
-      { title: "Main Course", items: ["Sarmale with wild mushrooms", "Mashed potatoes with olive oil", "Red cabbage salad"] },
-      { title: "Dessert", items: ["Vegan pralines", "Fasting-style chocolate cake"] },
-      { title: "Dinner", items: ["Wild mushroom stew", "Baked polenta"] },
-    ],
-    tags: ["Fasting", "Premium"],
-  },
+const menuTypes: WeddingMenu["type"][] = ["traditional", "vegan", "vegetarian", "fasting"];
+const menuTiers: WeddingMenu["tier"][] = ["simple", "premium"];
+const menuSectionTitles: WeddingMenuSection["title"][] = [
+  "Appetizer",
+  "Soup / Broth",
+  "Main Course",
+  "Dessert",
+  "Dinner",
 ];
 
 const demoBookedMenusByAccountId: Record<string, string[]> = {
@@ -402,6 +283,111 @@ function writeJson<T>(key: string, value: T) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+function normalizeMenu(raw: any): WeddingMenu {
+  const type = menuTypes.includes(raw?.type) ? raw.type : "traditional";
+  const tier = menuTiers.includes(raw?.tier) ? raw.tier : "simple";
+  const rawSections = Array.isArray(raw?.sections) ? raw.sections : [];
+  const sections = rawSections.map((section: any) => {
+    const title = menuSectionTitles.includes(section?.title) ? section.title : "Main Course";
+    const items = Array.isArray(section?.items)
+      ? section.items.map((item: unknown) => String(item).trim()).filter(Boolean)
+      : [];
+
+    return { title, items };
+  });
+  const pricePerPerson = Math.max(0, Number(raw?.pricePerPerson ?? raw?.price) || 0);
+  const tags = Array.isArray(raw?.tags)
+    ? raw.tags.map((tag: unknown) => String(tag).trim()).filter(Boolean)
+    : [type, tier].map((value) => value.charAt(0).toUpperCase() + value.slice(1));
+
+  return {
+    id: String(raw?.id || `menu-${Date.now()}`),
+    name: String(raw?.name || "Wedding Menu"),
+    type,
+    tier,
+    pricePerPerson,
+    description: String(raw?.description || ""),
+    sections,
+    tags,
+  };
+}
+
+function normalizeCoordinate(value: unknown, min: number, max: number) {
+  if (value === undefined || value === null || value === "") {
+    return null;
+  }
+
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= min && parsed <= max ? parsed : null;
+}
+
+function normalizeVenue(raw: any): WeddingVenueInfo {
+  const estimatedPrice = Math.max(0, Number(raw?.estimatedPrice ?? raw?.price) || 0);
+
+  return {
+    id: Number(raw?.id) || Date.now(),
+    name: String(raw?.name || "Event Hall"),
+    type: raw?.type ? String(raw.type) : undefined,
+    address: raw?.address ? String(raw.address) : undefined,
+    phone: raw?.phone ? String(raw.phone) : undefined,
+    website: raw?.website ? String(raw.website) : undefined,
+    minCapacity: Math.max(0, Number(raw?.minCapacity) || 0),
+    maxCapacity: Math.max(0, Number(raw?.maxCapacity) || 0),
+    price: estimatedPrice,
+    estimatedPrice,
+    latitude: normalizeCoordinate(raw?.latitude, -90, 90),
+    longitude: normalizeCoordinate(raw?.longitude, -180, 180),
+    image: raw?.image ? String(raw.image) : undefined,
+    amenities: Array.isArray(raw?.amenities)
+      ? raw.amenities.map((amenity: unknown) => String(amenity).trim()).filter(Boolean)
+      : [],
+  };
+}
+
+export function saveMenuCatalog(menus: WeddingMenu[]) {
+  const normalizedMenus = menus.map(normalizeMenu);
+  writeJson(MENUS_PREFIX, normalizedMenus);
+  return normalizedMenus;
+}
+
+export function getMenuCatalog() {
+  const stored = readJson<any[] | null>(MENUS_PREFIX, null);
+  if (!Array.isArray(stored)) {
+    return [];
+  }
+
+  const menus = stored.map(normalizeMenu);
+  writeJson(MENUS_PREFIX, menus);
+  return menus;
+}
+
+export async function refreshMenuCatalog() {
+  const menus = await api.getMenus();
+  return saveMenuCatalog(menus);
+}
+
+export function saveVenueCatalog(venues: WeddingVenueInfo[]) {
+  const normalizedVenues = venues.map(normalizeVenue);
+  writeJson(VENUES_PREFIX, normalizedVenues);
+  return normalizedVenues;
+}
+
+export function getVenueCatalog() {
+  const stored = readJson<any[] | null>(VENUES_PREFIX, null);
+  if (!Array.isArray(stored)) {
+    return [];
+  }
+
+  const venues = stored.map(normalizeVenue);
+  writeJson(VENUES_PREFIX, venues);
+  return venues;
+}
+
+export async function refreshVenueCatalog() {
+  const venues = await api.getVenues();
+  return saveVenueCatalog(venues);
+}
+
 function getUserScope() {
   const user = getCurrentUser();
   return user?.id || "anonymous";
@@ -515,44 +501,60 @@ function normalizeVendor(raw: any): WeddingVendor {
   };
 }
 
-export function getBookedMenuIds() {
+export function getBookedMenuIds(menuCatalog = getMenuCatalog()) {
   const key = getScopedKey(BOOKED_MENUS_PREFIX);
   const stored = readJson<string[] | null>(key, null);
-  const validMenuIds = new Set(STANDARD_MENUS.map((menu) => menu.id));
+  const validMenuIds = new Set(menuCatalog.map((menu) => menu.id));
 
   if (shouldRefreshDemoSeed(BOOKED_MENUS_PREFIX)) {
-    const seeded = getDemoBookedMenuSeed();
+    const seeded = validMenuIds.size
+      ? getDemoBookedMenuSeed().filter((id) => validMenuIds.has(id))
+      : getDemoBookedMenuSeed();
     writeJson(key, seeded);
     markDemoSeedRefreshed(BOOKED_MENUS_PREFIX);
     return seeded;
   }
 
   if (Array.isArray(stored)) {
-    return stored.filter((id) => validMenuIds.has(id));
+    return validMenuIds.size ? stored.filter((id) => validMenuIds.has(id)) : stored;
   }
 
-  const seeded = getDemoBookedMenuSeed();
+  const seeded = validMenuIds.size
+    ? getDemoBookedMenuSeed().filter((id) => validMenuIds.has(id))
+    : getDemoBookedMenuSeed();
   writeJson(key, seeded);
   return seeded;
 }
 
-export function saveBookedMenuIds(menuIds: string[]) {
-  const validMenuIds = new Set(STANDARD_MENUS.map((menu) => menu.id));
-  const uniqueIds = [...new Set(menuIds)].filter((id) => validMenuIds.has(id));
+export function saveBookedMenuIds(menuIds: string[], menuCatalog = getMenuCatalog()) {
+  const validMenuIds = new Set(menuCatalog.map((menu) => menu.id));
+  const uniqueIds = [...new Set(menuIds)].filter((id) => (
+    validMenuIds.size ? validMenuIds.has(id) : Boolean(id)
+  ));
   writeJson(getScopedKey(BOOKED_MENUS_PREFIX), uniqueIds);
   return uniqueIds;
 }
 
-export function toggleBookedMenu(menuId: string) {
-  const bookedMenuIds = getBookedMenuIds();
+export function toggleBookedMenu(menuId: string, menuCatalog = getMenuCatalog()) {
+  const bookedMenuIds = getBookedMenuIds(menuCatalog);
+  const selectedMenu = menuCatalog.find((menu) => menu.id === menuId);
   const nextMenuIds = bookedMenuIds.includes(menuId)
     ? bookedMenuIds.filter((id) => id !== menuId)
-    : [...bookedMenuIds, menuId];
-  const saved = saveBookedMenuIds(nextMenuIds);
+    : [
+        ...bookedMenuIds.filter((id) => {
+          const bookedMenu = menuCatalog.find((menu) => menu.id === id);
+          return selectedMenu && bookedMenu ? bookedMenu.type !== selectedMenu.type : id !== menuId;
+        }),
+        menuId,
+      ];
+  const saved = saveBookedMenuIds(nextMenuIds, menuCatalog);
+  const removedMenuIds = bookedMenuIds.filter((id) => !saved.includes(id));
 
-  if (!saved.includes(menuId)) {
+  if (removedMenuIds.length > 0) {
     const guests = getGuests().map((guest) => (
-      guest.menuId === menuId ? { ...guest, menuId: undefined } : guest
+      guest.menuId && removedMenuIds.includes(guest.menuId)
+        ? { ...guest, menuId: undefined }
+        : guest
     ));
     saveGuests(guests);
   }
@@ -560,31 +562,40 @@ export function toggleBookedMenu(menuId: string) {
   return saved;
 }
 
-export function getBookedMenus() {
-  const bookedIds = getBookedMenuIds();
-  return STANDARD_MENUS.filter((menu) => bookedIds.includes(menu.id));
+export function getBookedMenus(menuCatalog = getMenuCatalog()) {
+  const bookedIds = getBookedMenuIds(menuCatalog);
+  return menuCatalog.filter((menu) => bookedIds.includes(menu.id));
 }
 
-export function getMenuById(menuId?: string) {
+export function getMenuById(menuId?: string, menuCatalog = getMenuCatalog()) {
   if (!menuId) {
     return undefined;
   }
 
-  return STANDARD_MENUS.find((menu) => menu.id === menuId);
+  return menuCatalog.find((menu) => menu.id === menuId);
 }
 
-export function getVenueByName(venueName?: string) {
+export function getVenueById(venueId?: number | null, venueCatalog = getVenueCatalog()) {
+  if (!venueId) {
+    return undefined;
+  }
+
+  return venueCatalog.find((venue) => venue.id === venueId);
+}
+
+export function getVenueByName(venueName?: string, venueCatalog = getVenueCatalog()) {
   if (!venueName) {
     return undefined;
   }
 
-  return STANDARD_VENUES.find(
+  return venueCatalog.find(
     (venue) => venue.name.toLowerCase() === venueName.toLowerCase(),
   );
 }
 
 export function getCurrentWeddingVenue() {
-  return getVenueByName(getCurrentWeddingEvent()?.venue);
+  const event = getCurrentWeddingEvent();
+  return getVenueById(event?.venueId) || getVenueByName(event?.venue);
 }
 
 export function getGuests() {

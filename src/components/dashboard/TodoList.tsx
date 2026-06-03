@@ -21,6 +21,7 @@ const priorityConfig = {
 
 const TodoList = () => {
   const [todos, setTodos] = useState<WeddingTodo[]>(() => getTodos());
+  const [remoteLoaded, setRemoteLoaded] = useState(false);
   const [newText, setNewText] = useState("");
   const [newPriority, setNewPriority] = useState<WeddingTodo["priority"]>("medium");
   const [newDueDate, setNewDueDate] = useState<Date | undefined>();
@@ -35,12 +36,19 @@ const TodoList = () => {
     let isMounted = true;
     api.getEventTodos(eventId)
       .then((remoteTodos) => {
-        if (isMounted && remoteTodos.length > 0) {
+        if (isMounted) {
           setTodos(remoteTodos);
-          saveTodos(remoteTodos);
+          if (remoteTodos.length > 0 || todos.length > 0) {
+            saveTodos(remoteTodos);
+          }
         }
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (isMounted) {
+          setRemoteLoaded(true);
+        }
+      });
 
     return () => {
       isMounted = false;
@@ -103,9 +111,9 @@ const TodoList = () => {
         <div className="h-3 overflow-hidden rounded-full bg-sage-light">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-sage to-sage-dark"
-            initial={{ width: 0 }}
+            initial={false}
             animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.25 }}
           />
         </div>
       </div>
@@ -167,15 +175,16 @@ const TodoList = () => {
         ))}
       </div>
 
-      <div className="space-y-2">
-        <AnimatePresence>
-          {filtered.map((todo, index) => (
+      <motion.div layout className="space-y-2">
+        <AnimatePresence initial={false}>
+          {filtered.map((todo) => (
             <motion.div
               key={todo.id}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 10 }}
-              transition={{ delay: index * 0.03 }}
+              layout
+              initial={remoteLoaded ? { opacity: 0, y: 8 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
               className={cn(
                 "glass-card group flex items-center gap-3 p-4",
                 todo.completed && "opacity-60",
@@ -219,7 +228,7 @@ const TodoList = () => {
             </motion.div>
           ))}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </div>
   );
 };

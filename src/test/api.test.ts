@@ -74,6 +74,65 @@ function makeDb() {
         image: "",
         amenities: ["Parking"],
       },
+      {
+        id: 2,
+        name: "The Grand Ballroom",
+        type: "Indoor",
+        address: "88 Royal Avenue",
+        phone: "+1 555 222",
+        website: "www.grandballroom.com",
+        minCapacity: 100,
+        maxCapacity: 500,
+        price: 22000,
+        estimatedPrice: 22000,
+        image: "",
+        amenities: ["Stage"],
+      },
+      {
+        id: 3,
+        name: "Lakeside Pavilion",
+        type: "Waterfront",
+        address: "42 Lake View Road",
+        phone: "+1 555 333",
+        website: "www.lakesidepavilion.com",
+        minCapacity: 30,
+        maxCapacity: 80,
+        price: 9800,
+        estimatedPrice: 9800,
+        image: "",
+        amenities: ["Dock"],
+      },
+      {
+        id: 4,
+        name: "Crystal Hall",
+        type: "Modern Hall",
+        address: "9 Central Plaza",
+        phone: "+1 555 444",
+        website: "www.crystalhall.com",
+        minCapacity: 100,
+        maxCapacity: 300,
+        price: 18500,
+        estimatedPrice: 18500,
+        image: "",
+        amenities: ["LED Wall"],
+      },
+    ],
+    menus: [
+      {
+        id: "traditional-simple",
+        name: "Traditional Simple Menu",
+        type: "traditional",
+        tier: "simple",
+        price: 70,
+        pricePerPerson: 70,
+        description: "Classic menu",
+        sections: [
+          {
+            title: "Main Course",
+            items: ["Grilled chicken"],
+          },
+        ],
+      },
     ],
     guests: [baseGuest],
     checklistTasks: [
@@ -190,6 +249,122 @@ describe("EverAfter API", () => {
       actualGuestCount: 1,
       guestCount: 1,
     });
+  });
+
+  it("returns only venues that fit the guest count and are free on the selected date", async () => {
+    const db = await readDb();
+    db.events.push({
+      id: 2,
+      venueId: null,
+      menuId: null,
+      name: "Legacy Ballroom Booking",
+      type: "Wedding",
+      date: "2026-06-20",
+      eventDate: "2026-06-20",
+      venue: "The Grand Ballroom",
+      guestCount: 140,
+      estimatedGuests: 140,
+      totalBudget: 0,
+      notes: "",
+      status: "pending",
+      createdBy: "legacy@example.com",
+      createdAt: "2026-05-01T09:00:00.000Z",
+      updatedAt: "2026-05-01T09:00:00.000Z",
+    });
+    await writeFile(dbPath, `${JSON.stringify(db, null, 2)}\n`, "utf8");
+
+    const { response, body } = await request(
+      "/api/Venues/available?date=2026-06-20&guestCount=120",
+    );
+
+    expect(response.status).toBe(200);
+    expect(body.map((venue: { name: string }) => venue.name)).toEqual(["Crystal Hall"]);
+  });
+
+  it("persists venue coordinates and rejects invalid coordinates", async () => {
+    const createResult = await request("/api/Venues", {
+      method: "POST",
+      body: JSON.stringify({
+        name: "Le Chateau",
+        type: "Indoor",
+        address: "Strada Turturelelor 11, Bucharest",
+        minCapacity: 80,
+        maxCapacity: 220,
+        estimatedPrice: 16000,
+        latitude: 44.427171,
+        longitude: 26.124891,
+        amenities: ["Parking"],
+      }),
+    });
+
+    expect(createResult.response.status).toBe(201);
+    expect(createResult.body).toMatchObject({
+      name: "Le Chateau",
+      latitude: 44.427171,
+      longitude: 26.124891,
+    });
+
+    const invalidResult = await request("/api/Venues", {
+      method: "POST",
+      body: JSON.stringify({
+        name: "Invalid Coordinates Hall",
+        address: "Bucharest",
+        minCapacity: 80,
+        maxCapacity: 220,
+        latitude: 120,
+        longitude: 26.124891,
+      }),
+    });
+
+    expect(invalidResult.response.status).toBe(400);
+    expect(invalidResult.body.message).toContain("latitude");
+  });
+
+  it("serves menus from the database and persists newly created menus", async () => {
+    const beforeCreate = await request("/api/Menus");
+    expect(beforeCreate.response.status).toBe(200);
+    expect(beforeCreate.body).toEqual([
+      expect.objectContaining({
+        id: "traditional-simple",
+        name: "Traditional Simple Menu",
+        pricePerPerson: 70,
+      }),
+    ]);
+
+    const createResult = await request("/api/Menus", {
+      method: "POST",
+      body: JSON.stringify({
+        name: "Vegan Celebration",
+        type: "vegan",
+        tier: "premium",
+        pricePerPerson: 98,
+        description: "Plant-based premium menu",
+        sections: [
+          {
+            title: "Dessert",
+            items: ["Raw vegan chocolate cake"],
+          },
+        ],
+      }),
+    });
+
+    expect(createResult.response.status).toBe(201);
+    expect(createResult.body).toMatchObject({
+      id: "vegan-celebration",
+      name: "Vegan Celebration",
+      price: 98,
+      pricePerPerson: 98,
+    });
+
+    const db = await readDb();
+    expect(db.menus).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "vegan-celebration",
+          name: "Vegan Celebration",
+        }),
+      ]),
+    );
   });
 
   it("syncs the full guest list for an event", async () => {

@@ -10,9 +10,85 @@ function parseId(value, name) {
   return id;
 }
 
+function parseGuestCount(value) {
+  const guestCount = Number(value);
+  if (!Number.isInteger(guestCount) || guestCount <= 0) {
+    throw httpError(400, "guestCount must be a positive integer");
+  }
+  return guestCount;
+}
+
+function normalizeDateKey(value) {
+  if (!value) {
+    return null;
+  }
+
+  const rawValue = String(value).trim();
+  if (!rawValue) {
+    return null;
+  }
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(rawValue)) {
+    return rawValue;
+  }
+
+  const parsed = new Date(rawValue);
+  if (Number.isNaN(parsed.getTime())) {
+    const datePrefix = rawValue.match(/^(\d{4}-\d{2}-\d{2})/);
+    return datePrefix ? datePrefix[1] : null;
+  }
+
+  const year = parsed.getFullYear();
+  const month = String(parsed.getMonth() + 1).padStart(2, "0");
+  const day = String(parsed.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function normalizeVenueName(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
+function venueMatchesCapacity(venue, guestCount) {
+  return guestCount >= Number(venue.minCapacity || 0) &&
+    guestCount <= Number(venue.maxCapacity || 0);
+}
+
+function eventBooksVenueOnDate(event, venue, dateKey) {
+  const eventDateKey = normalizeDateKey(event.eventDate || event.date);
+  if (eventDateKey !== dateKey) {
+    return false;
+  }
+
+  const eventVenueId = Number(event.venueId);
+  if (eventVenueId > 0 && eventVenueId === venue.id) {
+    return true;
+  }
+
+  return normalizeVenueName(event.venue) === normalizeVenueName(venue.name);
+}
+
 async function getVenues(_req, res) {
   const db = await readDb();
   res.json(db.venues);
+}
+
+async function getAvailableVenues(req, res) {
+  const dateKey = normalizeDateKey(req.query.date || req.query.eventDate);
+  if (!dateKey) {
+    throw httpError(400, "date is required");
+  }
+
+  const guestCount = parseGuestCount(req.query.guestCount);
+  const db = await readDb();
+  const venues = db.venues.filter((venue) => {
+    if (!venueMatchesCapacity(venue, guestCount)) {
+      return false;
+    }
+
+    return !db.events.some((event) => eventBooksVenueOnDate(event, venue, dateKey));
+  });
+
+  res.json(venues);
 }
 
 async function getVenueById(req, res) {
@@ -98,6 +174,7 @@ async function deleteVenue(req, res) {
 
 module.exports = {
   getVenues,
+  getAvailableVenues,
   getVenueById,
   createVenue,
   updateVenue,
